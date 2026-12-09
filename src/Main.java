@@ -1,5 +1,6 @@
 import Models.Propietario;
 import Models.Usuario;
+import Utils.Utils;
 
 void main() {
 
@@ -12,9 +13,11 @@ void main() {
     Propietario propRef = null;
 
     String usuario = "", contrasenia = "";
-    int op, op2;
+    int op, op2, opcionUser = 0, opcionProp = 0;
     boolean ejecutar = true, logueado = false;
 
+    //Añadimos este while para cuando el usuario cierre sesion no se termine el programa
+    while (ejecutar) {
 
         IO.println("Bievenido/a al sistema de Gestion de viviendo jpBNB: ");
 
@@ -150,11 +153,43 @@ void main() {
 
         //Entramos en la aplicacion una vez iniciado sesion
 
+        IO.println(Utils.limpiaPantalla());
         if (usuarioRef != null) {
-            IO.println("Bienvenida %s, busque un alojamiento para sus próximas vacaciones".formatted(usuarioRef.getUsuario()));
+            IO.println("Bienvenido/a %s, busque un alojamiento para sus próximas vacaciones"
+                    .formatted(usuarioRef.getUsuario()));
+            //Utilizamos el utils para escribir el menu
+            IO.println(Utils.menuUsuario());
+
+            do {
+                opcionUser = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
+                switch (opcionUser) {
+                    case 1:
+
+                        break;
+                    case 2:
+
+                        break;
+                    case 3:
+
+                        break;
+                    case 4:
+
+                        break;
+                    case 5:
+
+                        break;
+                    case 6:
+
+                        break;
+                    default: IO.println("Opcion invalida");
+                }
+            } while (opcionUser != 6);
         } else if (propRef != null) {
-            IO.println("Bienvenida %s, gestione sus viviendas en alquiler".formatted(propRef.getPropietario()));
+            IO.println("Bienvenido/a %s, gestione sus viviendas en alquiler".formatted(propRef.getPropietario()));
+            IO.println(Utils.menuPropietario());
+
         }
+    }
 
         //Aqui segun el tipo de usuario que sea le aparecera un menu
 
