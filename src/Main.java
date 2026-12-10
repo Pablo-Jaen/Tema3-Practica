@@ -2,7 +2,7 @@ import Models.Propietario;
 import Models.Usuario;
 import Utils.Utils;
 
-void main() {
+void main() throws InterruptedException {
 
     Usuario usuarioRef = null;
     Usuario user1 = null;
@@ -12,10 +12,11 @@ void main() {
     Propietario prop2 = null;
     Propietario propRef = null;
 
-    String usuario = "", contrasenia = "";
-    int op, op2, opcionUser = 0, opcionProp = 0;
+    String usuario = "", contrasenia = "", usuarioMod, contraseniaMod, direccionMod, tlfMod;
+    int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0;
     boolean ejecutar = true, logueado = false;
 
+    //Opcion modperfil lo usamos para modificar el usuario (los que tenga mod igual)
     //Añadimos este while para cuando el usuario cierre sesion no se termine el programa
     while (ejecutar) {
 
@@ -154,6 +155,8 @@ void main() {
         //Entramos en la aplicacion una vez iniciado sesion
 
         IO.println(Utils.limpiaPantalla());
+
+        //MENU DE USUARIO
         if (usuarioRef != null) {
             IO.println("Bienvenido/a %s, busque un alojamiento para sus próximas vacaciones"
                     .formatted(usuarioRef.getUsuario()));
@@ -163,28 +166,61 @@ void main() {
             do {
                 opcionUser = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
                 switch (opcionUser) {
-                    case 1:
+                    case 1://Buscar alojamientos
 
                         break;
-                    case 2:
+                    case 2://Ver reservas
+                        Thread.sleep(1000);
+                        IO.println(usuarioRef.verReservas());
+                        break;
+                    case 3://Modificar reservas perfil
 
                         break;
-                    case 3:
+                    case 4://Ver perfil
+                        IO.println(usuarioRef.pintaUsuario());
+                        break;
+                    case 5://Modificar perfil
+                        IO.println("****TU PERFIL****");
+                        IO.println(usuarioRef.pintaUsuario());
+                        do {
+                            opcionModPerfil = Integer.parseInt(IO.readln("""
+                                1. Modificar usuario
+                                2. Modificar contraseña
+                                3. Modificar telefono
+                                4. Modificar direccion
+                                5. Salir
+                                """));
+
+                            switch (opcionModPerfil){
+                                case 1:
+
+                                    break;
+                                case 2:
+
+                                    break;
+                                case 3:
+
+                                    break;
+                                case 4:
+
+                                    break;
+                                case 5:
+                                    IO.println("Saliendo del sistema");
+                                    break;
+                                default:
+                                    IO.println("Opcion invalida");
+                            }
+                        } while (opcionModPerfil != 5);
 
                         break;
-                    case 4:
-
-                        break;
-                    case 5:
-
-                        break;
-                    case 6:
-
+                    case 6://Cerrar sesion
+                        IO.println("Cerrando sesion");
+                        Thread.sleep(1500);
                         break;
                     default: IO.println("Opcion invalida");
                 }
             } while (opcionUser != 6);
-        } else if (propRef != null) {
+        } else if (propRef != null) { //MENU DE PROPIETARIO
             IO.println("Bienvenido/a %s, gestione sus viviendas en alquiler".formatted(propRef.getPropietario()));
             IO.println(Utils.menuPropietario());
 

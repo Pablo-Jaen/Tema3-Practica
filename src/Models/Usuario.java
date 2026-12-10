@@ -113,7 +113,28 @@ public class Usuario {
         if (usuarioCreados == 0) return false;
         return true;
     }
+    public String verReservas () {
+        String reservas = "";
+        if (reserva1 == null) reservas = "No hay reservas realizadas";
+        if (reserva1 != null) {
+            reservas += "Reserva "+ reserva1.getCodigo() + ", usuario: "
+                    + usuario + ", vivienda: " + reserva1.getVivienda();
+            if (reserva2 != null) {
+                reservas += "Reserva "+ reserva2.getCodigo() + ", usuario: "
+                        + usuario + ", vivienda: " + reserva2.getVivienda();
+            }
+        }
+        return reservas;
+    }
 
+    public String pintaUsuario () { //Se deberia mostrar contraseña?
+        return """
+                Nombre Usuario: %s
+                Contraseña: %s
+                Telefono: %s
+                Direccion: %s
+                """.formatted(usuario,contrasenia,tlf,Direccion);
+    }
 
 
 
