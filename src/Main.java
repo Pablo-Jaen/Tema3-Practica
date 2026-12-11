@@ -1,5 +1,6 @@
 import Models.Propietario;
 import Models.Usuario;
+import Models.Vivienda;
 import Utils.Utils;
 
 void main() throws InterruptedException {
@@ -12,14 +13,17 @@ void main() throws InterruptedException {
     Propietario prop2 = null;
     Propietario propRef = null;
 
+
     String usuario = "", contrasenia = "", usuarioMod, contraseniaMod, contraseniaTecladoMod,
-            direccionMod, tlfMod, emailMod, emailTecladoMod = "";
-    int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0;
+            direccionMod, tlfMod, emailMod, emailTecladoMod = "", nombreViv, localidadViv,
+            direccionViv;
+    int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0, numHuespedesViv = 0, opModViv = 0, opcionModVivienda = 0;
+    double precioNocheViv = 0;
     boolean ejecutar = true, logueado = false;
 
     //Opcion mod lo usamos para modificar el usuario (los que tenga mod igual)
     //Añadimos este while para cuando el usuario cierre sesion no se termine el programa
-    while (ejecutar) {
+    do {
 
         IO.println(Utils.logo());
 
@@ -145,7 +149,7 @@ void main() throws InterruptedException {
                                 default: IO.println("Opcion invalida");
                             }
 
-                        } while (op2 != 3);
+                        } while (op2 != 3 && op2 != 2 && op2 != 1);
 
                     }
 
@@ -153,6 +157,7 @@ void main() throws InterruptedException {
                 }
                 case 3 : {
                     ejecutar = false;
+                    logueado = true;
                     break;
                 }
                 default: IO.println("Opcion incorrecta");
@@ -197,19 +202,7 @@ void main() throws InterruptedException {
                             IO.println(usuarioRef.pintaUsuario());
 
                             //TODO:PONER MENUS EN UTILS PARA AHORRAR LINEAS
-                            opcionModPerfil = Integer.parseInt(IO.readln("""
-                                    ╭──────────────────────────────────╮
-                                    │       ⚙️  MODIFICAR PERFIL       │
-                                    ├──────────────────────────────────┤
-                                    │  [1] 👤 Editar usuario           │
-                                    │  [2] 🔒 Editar contraseña        │
-                                    │  [3] 📧 Editar email             │
-                                    │  [4] 📱 Editar teléfono          │
-                                    │  [5] 📍 Editar dirección         │
-                                    ├──────────────────────────────────┤
-                                    │  [6] 🚪 Salir                    │
-                                    ╰──────────────────────────────────╯
-                                    👉 Elige una opción:\s"""));
+                            opcionModPerfil = Integer.parseInt(IO.readln("👉 Elige una opción: "));
 
                             switch (opcionModPerfil){
                                 case 1:
@@ -277,6 +270,8 @@ void main() throws InterruptedException {
                     case 6://Cerrar sesion
                         IO.println("Cerrando sesion");
                         Thread.sleep(1500);
+                        logueado = false;
+                        usuarioRef = null;
                         break;
                     default: IO.println("Opcion invalida");
                 }
@@ -293,28 +288,79 @@ void main() throws InterruptedException {
 
                         break;
                     case 2:
+                        //Switch y opciones diciendole nombre, localidad, direccion, numHuespedes, precioNoche, etc
+                        //Voy a añadir viviendas a modo de prueba
+                        do {
+
+                            IO.println("""
+                                1. Añadir viviendas
+                                2. Editar datos de tus viviendas
+                                3. salir
+                                """);
+                            opModViv = Integer.parseInt(IO.readln("Elige opcion (1-3): "));
+
+                            switch (opModViv) {
+                                case 1:
+                                    if (propRef.getVivienda2() != null){
+                                        IO.println("Has alcanzado el maximo de numero de viviendas");
+                                    } else {
+                                        nombreViv = IO.readln("Introduce nombre de la vivienda: ");
+                                        localidadViv = IO.readln("Introduce localidad de la vivienda: ");
+                                        direccionViv = IO.readln("Introduce direccion de la vivienda: ");
+                                        numHuespedesViv = Integer.parseInt(IO.readln("Introduce numero de huespedes: "));
+                                        precioNocheViv = Double.parseDouble(IO.readln("Introduce precio por noche: "));
+
+                                        if (propRef.getVivienda1() == null){
+                                            Vivienda nuevaVivienda = new Vivienda(nombreViv,localidadViv,direccionViv,numHuespedesViv,precioNocheViv);
+                                            propRef.setVivienda1(nuevaVivienda);
+                                            IO.println("Vivienda añadida correctamente");
+                                        } else if (propRef.getVivienda2() == null) {
+                                            Vivienda nuevaVivienda = new Vivienda(nombreViv,localidadViv,direccionViv,numHuespedesViv,precioNocheViv);
+                                            propRef.setVivienda2(nuevaVivienda);
+                                            IO.println("Vivienda añadida correctamente");
+                                        }
+                                    }
+                                    break;
+                                case 2:
+                                    IO.println(Utils.editarVivienda());
+                                    opcionModVivienda = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
+
+                                    //todo:hay que hacer un switch
+                                    break;
+                                case 3:
+                                    IO.println("Saliendo");
+                                    break;
+                                default:
+                                    IO.println("Opcion invalida");
+                            }
+                        } while (opModViv != 3);
 
 
-                        break;
-                    case 3:
-                        break;
-                    case 4:
-                        break;
-                    case 5:
-                        break;
-                    case 6:
-                        break;
-                    case 7:
-                        break;
-                    default:
-                        IO.println("Opcion invalida");
-                }
+                            break;
+                            case 3:
+                                IO.println(propRef.verReservasViviendas());
+                                break;
+                            case 4:
+                                break;
+                            case 5:
+                                break;
+                            case 6:
+                                break;
+                            case 7:
+                                IO.println("Cerrando sesion");
+                                Thread.sleep(1500);
+                                propRef = null;
+                                logueado = false;
+                                break;
+                            default:
+                                IO.println("Opcion invalida");
+                        }
 
             } while (opcionProp != 7);
 
 
         }
-    }
+    } while (ejecutar);
 
         //Aqui segun el tipo de usuario que sea le aparecera un menu
 

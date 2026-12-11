@@ -114,5 +114,8 @@ public class Reserva {
 
     //Otros metodos
 
+    public String titularReserva () {
+        return String.valueOf(getUsuario());
+    }
 
 }

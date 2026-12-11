@@ -121,4 +121,29 @@ public class Propietario {
         }
         return viviendas;
     }
+
+    public String verReservasViviendas () {
+        String resViv = "";
+        if (vivienda1 == null){
+            return "No hay viviendas creadas";
+        } else {
+            if (vivienda1.getReserva1() != null) {
+                resViv += "ID Reserva: " + vivienda1.getCodigo() + ", Vivienda: " + vivienda1.getNombre() + " Usuario " +vivienda1.usuarioReserva1();
+            }
+            if (vivienda1.getReserva2() != null) {
+                resViv += "ID Reserva: " + vivienda1.getCodigo() + ", Vivienda: " + vivienda1.getNombre() + " Usuario " +vivienda1.usuarioReserva2();
+            }
+
+        }
+
+        if (vivienda2 != null) {
+            if (vivienda2.getReserva1() != null) {
+                resViv += "ID Reserva: " + vivienda2.getCodigo() + ", Vivienda: " + vivienda2.getNombre() + " Usuario " +vivienda2.usuarioReserva1();
+            }
+            if (vivienda2.getReserva2() != null) {
+                resViv += "ID Reserva: " + vivienda2.getCodigo() + ", Vivienda: " + vivienda2.getNombre() + " Usuario " +vivienda2.usuarioReserva2();
+            }
+        }
+        return resViv;
+    }
 }

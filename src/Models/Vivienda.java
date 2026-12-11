@@ -33,7 +33,6 @@ public class Vivienda {
 
     //Getters y setters
 
-
     public int getCodigo() {
         return codigo;
     }
@@ -122,6 +121,22 @@ public class Vivienda {
         this.reserva2 = reserva2;
     }
 
+
     //Otros metodos
 
+    public String usuarioReserva1 () {
+        String titular = "";
+        if (reserva1 != null) {
+            titular = reserva1.titularReserva();
+        }
+        return titular;
+    }
+
+    public String usuarioReserva2 () {
+        String titular = "";
+        if (reserva2 != null) {
+            titular = reserva2.titularReserva();
+        }
+        return titular;
+    }
 }
