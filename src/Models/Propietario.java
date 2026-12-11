@@ -5,6 +5,7 @@ public class Propietario {
     private static int propietariosCreados = 0;
     private String propietario;
     private String contrasenia;
+    private String email;
     private String direccion;
     private String tlf;
     Vivienda vivienda1;
@@ -18,6 +19,7 @@ public class Propietario {
         this.contrasenia = contrasenia;
         direccion = "";
         tlf = "";
+        email = "";
         vivienda1 = null;
         vivienda2 = null;
     }
@@ -89,6 +91,14 @@ public class Propietario {
         this.vivienda2 = vivienda2;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     //Otros metodos
     public static boolean crearPropietarios () {
         if (propietariosCreados >= 2) return false;
@@ -98,5 +108,17 @@ public class Propietario {
     public static boolean haypropietarios () {
         if (propietariosCreados == 0) return false;
         return true;
+    }
+    public String mostrarViviendas () {
+        String viviendas = "";
+        if (vivienda1 == null) {
+            return "No hay viviendas disponibles";
+        } else {
+            viviendas += "Vivienda: " + vivienda1.getNombre() + " (ID " + vivienda1.getCodigo() + " )";
+        }
+        if (vivienda2 != null) {
+            viviendas += "\nVivienda: " + vivienda2.getNombre() + " (ID " + vivienda2.getCodigo() + " )";
+        }
+        return viviendas;
     }
 }

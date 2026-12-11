@@ -49,6 +49,19 @@ public class Utils {
             ╰──────────────────────────────────────────────────╯
             """;
     }
+    public static String logo () {
+        return """
+                Bievenido/a al sistema de Gestion de vivienda:
+                   _       ____  _   _ ____  
+                  (_)     |  _ \\| \\ | |  _ \\ 
+                   _ _ __ | |_) |  \\| | |_) |
+                  | | '_ \\|  _ <| . ` |  _ < 
+                  | | |_) | |_) | |\\  | |_) |
+                  | | .__/|____/|_| \\_|____/ 
+                 _/ | |   🏠 Tu hogar lejos de casa
+                |__/|_|   
+                """;
+    }
     public static String limpiaPantalla () {
         String espacios = "";
         for (int i = 0; i < 50; i++) {

@@ -17,21 +17,11 @@ void main() throws InterruptedException {
     int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0;
     boolean ejecutar = true, logueado = false;
 
-    //Opcion modperfil lo usamos para modificar el usuario (los que tenga mod igual)
+    //Opcion mod lo usamos para modificar el usuario (los que tenga mod igual)
     //Añadimos este while para cuando el usuario cierre sesion no se termine el programa
     while (ejecutar) {
 
-        IO.println("""
-                Bievenido/a al sistema de Gestion de vivienda:
-                                   _       ____  _   _ ____  
-                  (_)     |  _ \\| \\ | |  _ \\ 
-                   _ _ __ | |_) |  \\| | |_) |
-                  | | '_ \\|  _ <| . ` |  _ < 
-                  | | |_) | |_) | |\\  | |_) |
-                  | | .__/|____/|_| \\_|____/ 
-                 _/ | |   🏠 Tu hogar lejos de casa
-                |__/|_|                      
-                """);
+        IO.println(Utils.logo());
 
         do {
             op = Integer.parseInt(IO.readln("""
@@ -99,66 +89,63 @@ void main() throws InterruptedException {
                                     ╰────────────────────────────────────╯
                                     👉 Elige una opción:\s"""));
 
-                            if (op2 != 1 && op2 != 2 && op2 != 3) IO.println("Opcion incorrecta");
+                            switch (op2) {
+                                case 1: {
+                                    if (!Usuario.crearUsuarios()) IO.println("No se pueden crear mas usuarios");
+                                    else {
 
-                        } while (op2 != 1 && op2 != 2 && op2 != 3);
+                                        IO.println("REGISTRO DE USUARIO");
 
-                        switch (op2) {
-                            case 1: {
-                                if (!Usuario.crearUsuarios()) IO.println("No se pueden crear mas usuarios");
-                                else {
+                                        usuario = IO.readln("Introduce usuario: ");
+                                        contrasenia = IO.readln("Introduce contraseña: ");
 
-                                    IO.println("REGISTRO DE USUARIO");
+                                        if (user1 == null) {
+                                            user1 = new Usuario(usuario, contrasenia);
+                                            usuarioRef = user1;
+                                            logueado = true;
 
-                                    usuario = IO.readln("Introduce usuario: ");
-                                    contrasenia = IO.readln("Introduce contraseña: ");
-
-                                    if (user1 == null) {
-                                        user1 = new Usuario(usuario, contrasenia);
-                                        usuarioRef = user1;
-                                        logueado = true;
-
-                                    } else if (user2 == null) {
-                                        user2 = new Usuario(usuario, contrasenia);
-                                        usuarioRef = user2;
-                                        logueado = true;
+                                        } else if (user2 == null) {
+                                            user2 = new Usuario(usuario, contrasenia);
+                                            usuarioRef = user2;
+                                            logueado = true;
+                                        }
                                     }
+
+                                    break;
                                 }
 
-                                break;
-                            }
+                                case 2: {
+                                    if (!Propietario.crearPropietarios()) IO.println("No se pueden crear mas usuarios");
+                                    else {
 
-                            case 2: {
-                                if (!Propietario.crearPropietarios()) IO.println("No se pueden crear mas usuarios");
-                                else {
+                                        IO.println("REGISTRO DE PROPIETARIOS");
 
-                                    IO.println("REGISTRO DE PROPIETARIOS");
+                                        usuario = IO.readln("Introduce usuario: ");
+                                        contrasenia = IO.readln("Introduce contraseña: ");
 
-                                    usuario = IO.readln("Introduce usuario: ");
-                                    contrasenia = IO.readln("Introduce contraseña: ");
+                                        if (prop1 == null) {
+                                            prop1 = new Propietario(usuario, contrasenia);
+                                            propRef = prop1;
+                                            logueado = true;
 
-                                    if (prop1 == null) {
-                                        prop1 = new Propietario(usuario, contrasenia);
-                                        propRef = prop1;
-                                        logueado = true;
-
-                                    } else if (prop2 == null) {
-                                        prop2 = new Propietario(usuario, contrasenia);
-                                        propRef = prop2;
-                                        logueado = true;
+                                        } else if (prop2 == null) {
+                                            prop2 = new Propietario(usuario, contrasenia);
+                                            propRef = prop2;
+                                            logueado = true;
+                                        }
                                     }
+
+                                    break;
                                 }
-
-                                break;
+                                case 3:{
+                                    IO.println("Volviendo...");
+                                    Thread.sleep(500);
+                                    break;
+                                }
+                                default: IO.println("Opcion invalida");
                             }
-                            case 3:{
-                                IO.println("Volviendo...");
-                                Thread.sleep(500);
-                                break;
-                            }
-                            default: IO.println("Opcion invalida");
-                        }
 
+                        } while (op2 != 3);
 
                     }
 
@@ -179,7 +166,7 @@ void main() throws InterruptedException {
 
         IO.println(Utils.limpiaPantalla());
 
-        //MENU DE USUARIO
+        //MENU DE USUARIO //Por hacer: buscar alojamientos, modificar reservas
         if (usuarioRef != null) {
             IO.println("Bienvenido/a %s, busque un alojamiento para sus próximas vacaciones"
                     .formatted(usuarioRef.getUsuario()));
@@ -192,13 +179,13 @@ void main() throws InterruptedException {
                 opcionUser = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
                 switch (opcionUser) {
                     case 1://Buscar alojamientos
-
+                        IO.println("Opcion no disponible lo sentimos");
                         break;
                     case 2://Ver reservas
                         Thread.sleep(1000);
                         IO.println(usuarioRef.verReservas());
                         break;
-                    case 3://Modificar reservas perfil
+                    case 3://Modificar reservas
 
                         break;
                     case 4://Ver perfil
@@ -209,9 +196,10 @@ void main() throws InterruptedException {
                             IO.println("****TU PERFIL****");
                             IO.println(usuarioRef.pintaUsuario());
 
+                            //TODO:PONER MENUS EN UTILS PARA AHORRAR LINEAS
                             opcionModPerfil = Integer.parseInt(IO.readln("""
                                     ╭──────────────────────────────────╮
-                                    │       ⚙️  MODIFICAR PERFIL        │
+                                    │       ⚙️  MODIFICAR PERFIL       │
                                     ├──────────────────────────────────┤
                                     │  [1] 👤 Editar usuario           │
                                     │  [2] 🔒 Editar contraseña        │
@@ -295,7 +283,35 @@ void main() throws InterruptedException {
             } while (opcionUser != 6);
         } else if (propRef != null) { //MENU DE PROPIETARIO
             IO.println("Bienvenido/a %s, gestione sus viviendas en alquiler".formatted(propRef.getPropietario()));
-            IO.println(Utils.menuPropietario());
+            do {
+                IO.println(Utils.menuPropietario());
+                opcionProp = Integer.parseInt(IO.readln("Elige una opcion (1-7): "));
+
+                switch (opcionProp) {
+                    case 1:
+                        IO.println(propRef.mostrarViviendas());
+
+                        break;
+                    case 2:
+
+
+                        break;
+                    case 3:
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        break;
+                    case 6:
+                        break;
+                    case 7:
+                        break;
+                    default:
+                        IO.println("Opcion invalida");
+                }
+
+            } while (opcionProp != 7);
+
 
         }
     }
