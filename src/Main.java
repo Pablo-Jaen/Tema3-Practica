@@ -12,7 +12,8 @@ void main() throws InterruptedException {
     Propietario prop2 = null;
     Propietario propRef = null;
 
-    String usuario = "", contrasenia = "", usuarioMod, contraseniaMod, direccionMod, tlfMod;
+    String usuario = "", contrasenia = "", usuarioMod, contraseniaMod, contraseniaTecladoMod,
+            direccionMod, tlfMod, emailMod, emailTecladoMod = "";
     int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0;
     boolean ejecutar = true, logueado = false;
 
@@ -20,16 +21,28 @@ void main() throws InterruptedException {
     //Añadimos este while para cuando el usuario cierre sesion no se termine el programa
     while (ejecutar) {
 
-        IO.println("Bievenido/a al sistema de Gestion de viviendo jpBNB: ");
+        IO.println("""
+                Bievenido/a al sistema de Gestion de vivienda:
+                                   _       ____  _   _ ____  
+                  (_)     |  _ \\| \\ | |  _ \\ 
+                   _ _ __ | |_) |  \\| | |_) |
+                  | | '_ \\|  _ <| . ` |  _ < 
+                  | | |_) | |_) | |\\  | |_) |
+                  | | .__/|____/|_| \\_|____/ 
+                 _/ | |   🏠 Tu hogar lejos de casa
+                |__/|_|                      
+                """);
 
         do {
             op = Integer.parseInt(IO.readln("""
-                SISTEMA DE INICIO DE SESION
-                1. Iniciar Sesion
-                2. Registrarse
-                3. Salir
-                Elige una opcion:\s
-                """));
+                    ╭────────────────────────────────────╮
+                    │     🔐 SISTEMA DE INICIO DE SESIÓN │
+                    ├────────────────────────────────────┤
+                    │  [1] 🔑 Iniciar Sesión             │
+                    │  [2] 📝 Registrarse                │
+                    │  [3] 🚪 Salir                      │
+                    ╰────────────────────────────────────╯
+                    👉 Elige una opción:\s"""));
 
             switch (op) {
                 case 1 : {
@@ -76,14 +89,19 @@ void main() throws InterruptedException {
                         do {
 
                             op2 = Integer.parseInt(IO.readln("""
-                        1. Registrarse como usuario
-                        2. Registrarse como propietario
-                        Elige una opcion:\s
-                        """));
+                                    ╭────────────────────────────────────╮
+                                    │         📝 NUEVO REGISTRO          │
+                                    ├────────────────────────────────────┤
+                                    │  [1] 👤 Registrarse como usuario   │
+                                    │  [2] 🏠 Registrarse como propietario│
+                                    ├────────────────────────────────────┤
+                                    │  [3] 🔙 Volver                     │
+                                    ╰────────────────────────────────────╯
+                                    👉 Elige una opción:\s"""));
 
-                            if (op2 != 1 && op2 != 2) IO.println("Opcion incorrecta");
+                            if (op2 != 1 && op2 != 2 && op2 != 3) IO.println("Opcion incorrecta");
 
-                        } while (op2 != 1 && op2 != 2);
+                        } while (op2 != 1 && op2 != 2 && op2 != 3);
 
                         switch (op2) {
                             case 1: {
@@ -133,6 +151,11 @@ void main() throws InterruptedException {
 
                                 break;
                             }
+                            case 3:{
+                                IO.println("Volviendo...");
+                                Thread.sleep(500);
+                                break;
+                            }
                             default: IO.println("Opcion invalida");
                         }
 
@@ -161,9 +184,11 @@ void main() throws InterruptedException {
             IO.println("Bienvenido/a %s, busque un alojamiento para sus próximas vacaciones"
                     .formatted(usuarioRef.getUsuario()));
             //Utilizamos el utils para escribir el menu
-            IO.println(Utils.menuUsuario());
 
             do {
+
+                IO.println(Utils.menuUsuario());
+
                 opcionUser = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
                 switch (opcionUser) {
                     case 1://Buscar alojamientos
@@ -180,37 +205,85 @@ void main() throws InterruptedException {
                         IO.println(usuarioRef.pintaUsuario());
                         break;
                     case 5://Modificar perfil
-                        IO.println("****TU PERFIL****");
-                        IO.println(usuarioRef.pintaUsuario());
                         do {
+                            IO.println("****TU PERFIL****");
+                            IO.println(usuarioRef.pintaUsuario());
+
                             opcionModPerfil = Integer.parseInt(IO.readln("""
-                                1. Modificar usuario
-                                2. Modificar contraseña
-                                3. Modificar telefono
-                                4. Modificar direccion
-                                5. Salir
-                                """));
+                                    ╭──────────────────────────────────╮
+                                    │       ⚙️  MODIFICAR PERFIL        │
+                                    ├──────────────────────────────────┤
+                                    │  [1] 👤 Editar usuario           │
+                                    │  [2] 🔒 Editar contraseña        │
+                                    │  [3] 📧 Editar email             │
+                                    │  [4] 📱 Editar teléfono          │
+                                    │  [5] 📍 Editar dirección         │
+                                    ├──────────────────────────────────┤
+                                    │  [6] 🚪 Salir                    │
+                                    ╰──────────────────────────────────╯
+                                    👉 Elige una opción:\s"""));
 
                             switch (opcionModPerfil){
                                 case 1:
 
+                                    IO.println("\nCAMBIAR USUARIO\n");
+                                    usuarioMod = IO.readln("Introduce usuario a cambiar: ");
+                                    usuarioRef.setUsuario(usuarioMod);
+                                    IO.println("Nombre de usuario cambiado");
+
                                     break;
                                 case 2:
 
+                                    IO.println("\nCAMBIAR CONTRASEÑA\n");
+                                    contraseniaTecladoMod = IO.readln("Escribe tu contraseña actual: ");
+
+                                    if (contraseniaTecladoMod.equalsIgnoreCase(usuarioRef.getContrasenia())) {
+
+                                        contraseniaMod = IO.readln("Introduce contraseña a cambiar: ");
+                                        usuarioRef.setContrasenia(contraseniaMod);
+                                        IO.println("Contraseña cambiada");
+
+                                    } else IO.println("Contraseña incorrecta");
+
                                     break;
                                 case 3:
+                                    IO.println("\nCAMBIAR EMAIL\n");
+                                    //Preguntamos email actual si ya hemos introducido uno
+                                    if (!usuarioRef.getEmail().equalsIgnoreCase("")) {
+                                        emailTecladoMod = IO.readln("Introduce email actual: ");
+                                    }
+                                    if (emailTecladoMod.equalsIgnoreCase(usuarioRef.getEmail()) ||
+                                            usuarioRef.getEmail().equalsIgnoreCase("")) {
+                                        emailMod = IO.readln("Introduce nuevo email: ");
+                                        usuarioRef.setEmail(emailMod);
+                                        IO.println("Email actualizado");
+                                    }
 
                                     break;
+
                                 case 4:
 
+                                    IO.println("\nCAMBIAR TELEFONO\n");
+                                    tlfMod = IO.readln("Introduce telefono: ");
+                                    usuarioRef.setTlf(tlfMod);
+                                    IO.println("Telefono actualizado");
                                     break;
+
                                 case 5:
+
+                                    IO.println("\nCAMBIAR DIRECCION\n");
+                                    direccionMod = IO.readln("Introduce tu nueva direccion: ");
+                                    usuarioRef.setDireccion(direccionMod);
+
+                                    break;
+                                case 6:
+
                                     IO.println("Saliendo del sistema");
                                     break;
                                 default:
                                     IO.println("Opcion invalida");
                             }
-                        } while (opcionModPerfil != 5);
+                        } while (opcionModPerfil != 6);
 
                         break;
                     case 6://Cerrar sesion

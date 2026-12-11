@@ -7,7 +7,8 @@ public class Usuario {
     private static int usuarioCreados = 0;
     private String usuario;
     private String contrasenia;
-    private String Direccion;
+    private String email;
+    private String direccion;
     private String tlf;
     private boolean esAdmin;
     private Reserva reserva1;
@@ -19,15 +20,15 @@ public class Usuario {
         this.codigo = usuarioCreados;
         this.usuario = usuario;
         this.contrasenia = contrasenia;
+        email = "";
         esAdmin = false;
-        Direccion = "";
+        direccion = "";
         tlf = "";
         reserva1 = null;
         reserva2 = null;
     }
 
     //Getters y setters
-
 
     public int getCodigo() {
         return codigo;
@@ -46,7 +47,7 @@ public class Usuario {
     }
 
     public String getUsuario() {
-        return this.usuario;
+        return usuario;
     }
 
     public void setUsuario(String usuario) {
@@ -61,12 +62,20 @@ public class Usuario {
         this.contrasenia = contrasenia;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public String getDireccion() {
-        return Direccion;
+        return direccion;
     }
 
     public void setDireccion(String direccion) {
-        Direccion = direccion;
+        this.direccion = direccion;
     }
 
     public String getTlf() {
@@ -101,6 +110,7 @@ public class Usuario {
         this.reserva2 = reserva2;
     }
 
+
     //Otros metodos
 
     //Metodo para saber si se pueden crear usuarios o ya hemos llegado al maximo
@@ -127,13 +137,17 @@ public class Usuario {
         return reservas;
     }
 
-    public String pintaUsuario () { //Se deberia mostrar contraseña?
+    public String pintaUsuario () { //No se muestra contraseña porque seria fallo de seguridad
         return """
-                Nombre Usuario: %s
-                Contraseña: %s
-                Telefono: %s
-                Direccion: %s
-                """.formatted(usuario,contrasenia,tlf,Direccion);
+            ╭──────────────────────────────────────────╮
+            │  👤 PERFIL DE USUARIO                    │
+            ├──────────────────────────────────────────┤
+            │  • Usuario:   %-26s │
+            │  • Email:     %-26s │
+            │  • Teléfono:  %-26s │
+            │  • Dirección: %-26s │
+            ╰──────────────────────────────────────────╯
+            """.formatted(usuario, email, tlf, direccion);
     }
 
 
@@ -147,7 +161,7 @@ public class Usuario {
                 "codigo=" + codigo +
                 ", usuario='" + usuario + '\'' +
                 ", contrasenia='" + contrasenia + '\'' +
-                ", Direccion='" + Direccion + '\'' +
+                ", Direccion='" + direccion + '\'' +
                 ", tlf='" + tlf + '\'' +
                 ", esAdmin=" + esAdmin +
                 ", reserva1=" + reserva1 +
