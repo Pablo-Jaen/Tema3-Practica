@@ -1,5 +1,6 @@
 import Models.Propietario;
 import Models.Usuario;
+import Menus.Menus;
 import Models.Vivienda;
 import Utils.Utils;
 
@@ -27,7 +28,7 @@ void main() throws InterruptedException {
     //Añadimos este while para cuando el usuario cierre sesion no se termine el programa
     do {
 
-        IO.println(Utils.logo());
+        IO.println(Menus.logo());
 
         do {
             op = Integer.parseInt(IO.readln("""
@@ -182,7 +183,7 @@ void main() throws InterruptedException {
 
             do {
 
-                IO.println(Utils.menuUsuario());
+                IO.println(Menus.menuUsuario());
 
                 opcionUser = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
                 switch (opcionUser) {
@@ -205,7 +206,7 @@ void main() throws InterruptedException {
                             IO.println(usuarioRef.pintaUsuario());
 
                             //TODO:PONER MENUS EN UTILS PARA AHORRAR LINEAS
-                            IO.println(Utils.editarUsuario());
+                            IO.println(Menus.editarUsuario());
                             opcionModPerfil = Integer.parseInt(IO.readln("👉 Elige una opción: "));
 
                             switch (opcionModPerfil) {
@@ -287,7 +288,7 @@ void main() throws InterruptedException {
 
             IO.println("Bienvenido/a %s, gestione sus viviendas en alquiler".formatted(propRef.getPropietario()));
             do {
-                IO.println(Utils.menuPropietario());
+                IO.println(Menus.menuPropietario());
                 opcionProp = Integer.parseInt(IO.readln("Elige una opcion (1-7): "));
 
                 switch (opcionProp) {
@@ -343,7 +344,7 @@ void main() throws InterruptedException {
                                         do {
 
                                             IO.println(vivRef.pintaVivienda());
-                                            IO.println(Utils.editarVivienda());
+                                            IO.println(Menus.editarVivienda());
                                             opcionModVivienda = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
 
                                             switch (opcionModVivienda) {
