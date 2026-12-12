@@ -28,6 +28,8 @@ void main() throws InterruptedException {
 
     boolean ejecutar = true, logueado = false;
 
+    //TODO: Nos queda la busqueda de alojamientos, añadir y modificar reservas y establecer periodo no disponible
+
     //Opcion mod lo usamos para modificar el usuario (los que tenga mod igual)
     //Añadimos este while para cuando el usuario cierre sesion no se termine el programa
     do {

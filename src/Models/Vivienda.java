@@ -152,4 +152,9 @@ public class Vivienda {
             ╰──────────────────────────────────────────╯
             """.formatted(nombre, localidad, precioNoche, numHuespedes, direccion);
     }
+
+    public boolean cabenHuespedes(int huespedes) {
+        return huespedes <= this.numHuespedes;
+    }
+
 }
