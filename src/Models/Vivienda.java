@@ -144,11 +144,11 @@ public class Vivienda {
             ╭──────────────────────────────────────────╮
             │  👤 TU VIVIENDA                          │
             ├──────────────────────────────────────────┤
-            │  • Nombre:   %-26s │
-            │  • Localidad:     %-26s │
-            │  • Precio por noche:  %-26f │
-            │  • Num huespedes: %-26d │
-            │  • Direccion: %-26s │
+            │  • Nombre:            %s                 │
+            │  • Localidad:         %s                 │
+            │  • Precio por noche:  %.2f               │
+            │  • Num huespedes:     %d                 │
+            │  • Direccion:         %s                 │
             ╰──────────────────────────────────────────╯
             """.formatted(nombre, localidad, precioNoche, numHuespedes, direccion);
     }

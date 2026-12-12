@@ -205,6 +205,7 @@ void main() throws InterruptedException {
                             IO.println(usuarioRef.pintaUsuario());
 
                             //TODO:PONER MENUS EN UTILS PARA AHORRAR LINEAS
+                            IO.println(Utils.editarUsuario());
                             opcionModPerfil = Integer.parseInt(IO.readln("👉 Elige una opción: "));
 
                             switch (opcionModPerfil) {
@@ -241,7 +242,8 @@ void main() throws InterruptedException {
                                         emailMod = IO.readln("Introduce nuevo email: ");
                                         usuarioRef.setEmail(emailMod);
                                         IO.println("Email actualizado");
-                                    }
+                                    } else IO.println("Email incorrecto");
+
 
                                     break;
 
@@ -340,9 +342,9 @@ void main() throws InterruptedException {
                                         }
                                         do {
 
+                                            IO.println(vivRef.pintaVivienda());
                                             IO.println(Utils.editarVivienda());
                                             opcionModVivienda = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
-                                            IO.println(vivRef.pintaVivienda());
 
                                             switch (opcionModVivienda) {
                                                 case 1:
