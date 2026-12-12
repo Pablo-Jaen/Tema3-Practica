@@ -33,7 +33,7 @@ java -version
 1. Abre tu navegador de internet (Chrome, Edge, etc.) y busca JRE JAVA o entra en este enlace: https://www.java.com/es/download/manual.jsp
 2. Una vez aquí, estarás en una pantalla así y deberás pinchar en el que señalo:
 
-![Descargar Java para Windows](captura_descarga_java.png)
+<img width="1907" height="946" alt="jre java readme" src="https://github.com/user-attachments/assets/ebf1f622-aa39-4919-842e-9ca45fb0466e" />
 
 3. Una vez descargado, ve a tu carpeta de **Descargas** y haz doble clic sobre el archivo.
 4. Sigue el asistente de instalación pulsando **Siguiente (Next)** en todas las pantallas hasta que aparezca **Instalar (Install)** y finalmente **Finalizar (Finish)**. No hace falta cambiar ninguna opción por defecto.
@@ -48,7 +48,8 @@ Para que el programa funcione correctamente, los archivos deben estar organizado
 2. Ve a tu carpeta de **Descargas**, busca el archivo `.zip` que acabas de bajar y haz **clic derecho** sobre él.
 3. Selecciona la opción **Extraer todo...** y pulsa **Extraer**. Se creará una carpeta normal (sin cremallera).
 
-![Extraer archivo ZIP en Windows](captura_extraer_zip.png)
+<img width="662" height="371" alt="extraerZIP" src="https://github.com/user-attachments/assets/dcdde719-4cb6-4ab5-96f9-70b878841fa8" />
+
 
 4. Abre esa nueva carpeta. Dentro encontrarás, como mínimo, estos dos archivos fundamentales:
    * `programa.jar` (Es el programa en sí, suele tener el icono de una taza de café).
