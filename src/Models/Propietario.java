@@ -122,26 +122,38 @@ public class Propietario {
         return viviendas;
     }
 
+    public String mostrasViv1 () {
+        return """
+                1. %s
+                """.formatted("Vivienda: " + vivienda1.getNombre() + " (ID " + vivienda1.getCodigo() + " )");
+    }
+
+    public String mostrasViv2 () {
+        return """
+                2. %s
+                """.formatted("Vivienda: " + vivienda2.getNombre() + " (ID " + vivienda2.getCodigo() + " )");
+    }
+
     public String verReservasViviendas () {
         String resViv = "";
         if (vivienda1 == null){
             return "No hay viviendas creadas";
         } else {
             if (vivienda1.getReserva1() != null) {
-                resViv += "ID Reserva: " + vivienda1.getCodigo() + ", Vivienda: " + vivienda1.getNombre() + " Usuario " +vivienda1.usuarioReserva1();
+                resViv += "ID Reserva: " + vivienda1.getReserva1().getCodigo() + ", Vivienda: " + vivienda1.getNombre() + " Usuario: " + vivienda1.usuarioReserva1();
             }
             if (vivienda1.getReserva2() != null) {
-                resViv += "ID Reserva: " + vivienda1.getCodigo() + ", Vivienda: " + vivienda1.getNombre() + " Usuario " +vivienda1.usuarioReserva2();
+                resViv += "ID Reserva: " + vivienda1.getReserva2().getCodigo() + ", Vivienda: " + vivienda1.getNombre() + " Usuario: " + vivienda1.usuarioReserva2();
             }
 
         }
 
         if (vivienda2 != null) {
             if (vivienda2.getReserva1() != null) {
-                resViv += "ID Reserva: " + vivienda2.getCodigo() + ", Vivienda: " + vivienda2.getNombre() + " Usuario " +vivienda2.usuarioReserva1();
+                resViv += "ID Reserva: " + vivienda2.getReserva1().getCodigo() + ", Vivienda: " + vivienda2.getNombre() + " Usuario: " +vivienda2.usuarioReserva1();
             }
             if (vivienda2.getReserva2() != null) {
-                resViv += "ID Reserva: " + vivienda2.getCodigo() + ", Vivienda: " + vivienda2.getNombre() + " Usuario " +vivienda2.usuarioReserva2();
+                resViv += "ID Reserva: " + vivienda2.getReserva2().getCodigo() + ", Vivienda: " + vivienda2.getNombre() + " Usuario: " +vivienda2.usuarioReserva2();
             }
         }
         return resViv;

@@ -13,12 +13,14 @@ void main() throws InterruptedException {
     Propietario prop2 = null;
     Propietario propRef = null;
 
+    Vivienda vivRef = null;
 
     String usuario = "", contrasenia = "", usuarioMod, contraseniaMod, contraseniaTecladoMod,
             direccionMod, tlfMod, emailMod, emailTecladoMod = "", nombreViv, localidadViv,
-            direccionViv;
-    int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0, numHuespedesViv = 0, opModViv = 0, opcionModVivienda = 0;
-    double precioNocheViv = 0;
+            direccionViv, nombreVivMod, localidadVivMod, direccionVivMod;
+    int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0, numHuespedesViv = 0, numHuespedesVivMod = 0, opModViv = 0, opcionModVivienda = 0,
+            opElegirViv = 0;
+    double precioNocheViv = 0, precioNocheVivMod = 0;
     boolean ejecutar = true, logueado = false;
 
     //Opcion mod lo usamos para modificar el usuario (los que tenga mod igual)
@@ -39,9 +41,9 @@ void main() throws InterruptedException {
                     👉 Elige una opción:\s"""));
 
             switch (op) {
-                case 1 : {
+                case 1: {
 
-                    if (!Usuario.hayUsuarios() && !Propietario.haypropietarios()){
+                    if (!Usuario.hayUsuarios() && !Propietario.haypropietarios()) {
                         IO.println("No hay usuarios ni propietarios en la aplicacion");
                     } else {
                         if (!Usuario.hayUsuarios()) IO.println("AVISO: No hay usuarios en la aplicacion");
@@ -73,10 +75,10 @@ void main() throws InterruptedException {
 
                     break;
                 }
-                case 2 : {
+                case 2: {
 
                     //Hacemos este if para saber si se ha llegado al maximo de usuarios creados (2)
-                    if (!Usuario.crearUsuarios() && !Propietario.crearPropietarios()){
+                    if (!Usuario.crearUsuarios() && !Propietario.crearPropietarios()) {
                         IO.println("Lo sentimos, ya has llegado al limite de usuario y propietarios que se pueden crear");
                     } else {
 
@@ -141,12 +143,13 @@ void main() throws InterruptedException {
 
                                     break;
                                 }
-                                case 3:{
+                                case 3: {
                                     IO.println("Volviendo...");
                                     Thread.sleep(500);
                                     break;
                                 }
-                                default: IO.println("Opcion invalida");
+                                default:
+                                    IO.println("Opcion invalida");
                             }
 
                         } while (op2 != 3 && op2 != 2 && op2 != 1);
@@ -155,14 +158,14 @@ void main() throws InterruptedException {
 
                     break;
                 }
-                case 3 : {
+                case 3: {
                     ejecutar = false;
                     logueado = true;
                     break;
                 }
-                default: IO.println("Opcion incorrecta");
+                default:
+                    IO.println("Opcion incorrecta");
             }
-
 
 
         } while (ejecutar && !logueado);
@@ -204,7 +207,7 @@ void main() throws InterruptedException {
                             //TODO:PONER MENUS EN UTILS PARA AHORRAR LINEAS
                             opcionModPerfil = Integer.parseInt(IO.readln("👉 Elige una opción: "));
 
-                            switch (opcionModPerfil){
+                            switch (opcionModPerfil) {
                                 case 1:
 
                                     IO.println("\nCAMBIAR USUARIO\n");
@@ -273,10 +276,13 @@ void main() throws InterruptedException {
                         logueado = false;
                         usuarioRef = null;
                         break;
-                    default: IO.println("Opcion invalida");
+                    default:
+                        IO.println("Opcion invalida");
                 }
             } while (opcionUser != 6);
+
         } else if (propRef != null) { //MENU DE PROPIETARIO
+
             IO.println("Bienvenido/a %s, gestione sus viviendas en alquiler".formatted(propRef.getPropietario()));
             do {
                 IO.println(Utils.menuPropietario());
@@ -285,7 +291,6 @@ void main() throws InterruptedException {
                 switch (opcionProp) {
                     case 1:
                         IO.println(propRef.mostrarViviendas());
-
                         break;
                     case 2:
                         //Switch y opciones diciendole nombre, localidad, direccion, numHuespedes, precioNoche, etc
@@ -293,15 +298,15 @@ void main() throws InterruptedException {
                         do {
 
                             IO.println("""
-                                1. Añadir viviendas
-                                2. Editar datos de tus viviendas
-                                3. salir
-                                """);
+                                    1. Añadir viviendas
+                                    2. Editar datos de tus viviendas
+                                    3. salir
+                                    """);
                             opModViv = Integer.parseInt(IO.readln("Elige opcion (1-3): "));
 
                             switch (opModViv) {
                                 case 1:
-                                    if (propRef.getVivienda2() != null){
+                                    if (propRef.getVivienda2() != null) {
                                         IO.println("Has alcanzado el maximo de numero de viviendas");
                                     } else {
                                         nombreViv = IO.readln("Introduce nombre de la vivienda: ");
@@ -310,22 +315,72 @@ void main() throws InterruptedException {
                                         numHuespedesViv = Integer.parseInt(IO.readln("Introduce numero de huespedes: "));
                                         precioNocheViv = Double.parseDouble(IO.readln("Introduce precio por noche: "));
 
-                                        if (propRef.getVivienda1() == null){
-                                            Vivienda nuevaVivienda = new Vivienda(nombreViv,localidadViv,direccionViv,numHuespedesViv,precioNocheViv);
+                                        if (propRef.getVivienda1() == null) {
+                                            Vivienda nuevaVivienda = new Vivienda(nombreViv, localidadViv, direccionViv, numHuespedesViv, precioNocheViv);
                                             propRef.setVivienda1(nuevaVivienda);
                                             IO.println("Vivienda añadida correctamente");
                                         } else if (propRef.getVivienda2() == null) {
-                                            Vivienda nuevaVivienda = new Vivienda(nombreViv,localidadViv,direccionViv,numHuespedesViv,precioNocheViv);
+                                            Vivienda nuevaVivienda = new Vivienda(nombreViv, localidadViv, direccionViv, numHuespedesViv, precioNocheViv);
                                             propRef.setVivienda2(nuevaVivienda);
                                             IO.println("Vivienda añadida correctamente");
                                         }
                                     }
                                     break;
                                 case 2:
-                                    IO.println(Utils.editarVivienda());
-                                    opcionModVivienda = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
+                                    //Primero elegimos cual vivienda
+                                    if (propRef.getVivienda1() == null) {
+                                        IO.println("No hay viviendas disponibles");
+                                    } else {
+                                        vivRef = propRef.getVivienda1();
+                                        if (propRef.getVivienda2() != null) {
+                                            IO.println(propRef.mostrasViv1());
+                                            IO.println(propRef.mostrasViv2());
+                                            opElegirViv = Integer.parseInt(IO.readln("Introduce vivienda (1-2): "));
+                                            vivRef = (opElegirViv == 1) ? propRef.getVivienda1() : propRef.getVivienda2();
+                                        }
+                                        do {
 
-                                    //todo:hay que hacer un switch
+                                            IO.println(Utils.editarVivienda());
+                                            opcionModVivienda = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
+                                            IO.println(vivRef.pintaVivienda());
+
+                                            switch (opcionModVivienda) {
+                                                case 1:
+                                                    nombreVivMod = IO.readln("Introduce nombre: ");
+                                                    vivRef.setNombre(nombreVivMod);
+                                                    IO.println("Nombre actualizado");
+                                                    break;
+                                                case 2:
+                                                    localidadVivMod = IO.readln("Introduce localidad: ");
+                                                    vivRef.setLocalidad(localidadVivMod);
+                                                    IO.println("Nombre actualizado");
+                                                    break;
+                                                case 3:
+                                                    precioNocheVivMod = Double.parseDouble
+                                                            (IO.readln("Introduce el nuevo precio por noche: "));
+                                                    vivRef.setPrecioNoche(precioNocheVivMod);
+                                                    IO.println("Nuevo precio actualizado");
+                                                    break;
+                                                case 4:
+                                                    numHuespedesVivMod = Integer.parseInt
+                                                            (IO.readln("Introduce nuevo numero de huespedes: "));
+                                                    vivRef.setNumHuespedes(numHuespedesVivMod);
+                                                    IO.println("Nuevo numero de huespedes actualizado");
+                                                    break;
+                                                case 5:
+                                                    direccionVivMod = IO.readln("Introduce nueva direccion: ");
+                                                    vivRef.setDireccion(direccionVivMod);
+                                                    break;
+                                                case 6:
+                                                    IO.println("Saliendo...");
+                                                    break;
+                                                default:
+                                                    IO.println("Opcion invalida");
+                                            }
+
+                                            Thread.sleep(1000);
+                                        } while (opcionModVivienda != 6);
+                                    }   //llave else
                                     break;
                                 case 3:
                                     IO.println("Saliendo");
@@ -336,25 +391,26 @@ void main() throws InterruptedException {
                         } while (opModViv != 3);
 
 
-                            break;
-                            case 3:
-                                IO.println(propRef.verReservasViviendas());
-                                break;
-                            case 4:
-                                break;
-                            case 5:
-                                break;
-                            case 6:
-                                break;
-                            case 7:
-                                IO.println("Cerrando sesion");
-                                Thread.sleep(1500);
-                                propRef = null;
-                                logueado = false;
-                                break;
-                            default:
-                                IO.println("Opcion invalida");
-                        }
+                        break;
+                    case 3:
+                        IO.println(propRef.verReservasViviendas());
+                        Thread.sleep(1000);
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        break;
+                    case 6:
+                        break;
+                    case 7:
+                        IO.println("Cerrando sesion");
+                        Thread.sleep(1500);
+                        propRef = null;
+                        logueado = false;
+                        break;
+                    default:
+                        IO.println("Opcion invalida");
+                }
 
             } while (opcionProp != 7);
 
@@ -362,6 +418,6 @@ void main() throws InterruptedException {
         }
     } while (ejecutar);
 
-        //Aqui segun el tipo de usuario que sea le aparecera un menu
+    //Aqui segun el tipo de usuario que sea le aparecera un menu
 
 }

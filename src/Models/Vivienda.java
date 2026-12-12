@@ -139,4 +139,17 @@ public class Vivienda {
         }
         return titular;
     }
+    public String pintaVivienda () {
+        return """
+            ╭──────────────────────────────────────────╮
+            │  👤 TU VIVIENDA                          │
+            ├──────────────────────────────────────────┤
+            │  • Nombre:   %-26s │
+            │  • Localidad:     %-26s │
+            │  • Precio por noche:  %-26f │
+            │  • Num huespedes: %-26d │
+            │  • Direccion: %-26s │
+            ╰──────────────────────────────────────────╯
+            """.formatted(nombre, localidad, precioNoche, numHuespedes, direccion);
+    }
 }
