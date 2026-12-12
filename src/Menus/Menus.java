@@ -19,31 +19,31 @@ public class Menus {
 
     public static String menuPropietario() {
         return """
-                    Menú principal
-                    1.- Ver mis viviendas en alquiler
-                    2.- Editar mis viviendas
-                    3.- Ver las reservas de mis viviendas
-                    4.- Establecer un periodo de no disponible para una vivienda
-                    5.- Ver mi perfil
-                    6.- Modificar mi perfil
-                    7.- Cerrar sesión
+                ╭──────────────────────────────────────────────────╮
+                │           🛠️  jpBNB · PANEL DE PROPIETARIO       │
+                ├──────────────────────────────────────────────────┤
+                │  [1] 🏘️ Ver mis viviendas en alquiler            │
+                │  [2] 📝 Editar mis viviendas                     │
+                │  [3] 📋 Ver las reservas de mis viviendas        │
+                │  [4] 🚫 Establecer periodo de no disponibilidad  │
+                │  [5] 👤 Ver mi perfil                            │
+                │  [6] ⚙️ Modificar mi perfil                      │
+                ├──────────────────────────────────────────────────┤
+                │  [7] 🚪 Cerrar sesión                            │
+                ╰──────────────────────────────────────────────────╯
                 """;
     }
 
     public static String menuAdmin() {
         return """
-                ╭──────────────────────────────────────────────────╮
-                │           🛠️  jpBNB · PANEL DE ADMIN             │
-                ├──────────────────────────────────────────────────┤
-                │  [1] 🏘️  Ver mis viviendas en alquiler           │
-                │  [2] 📝 Editar mis viviendas                     │
-                │  [3] 📋 Ver las reservas de mis viviendas        │
-                │  [4] 🚫 Establecer periodo de no disponibilidad  │
-                │  [5] 👤 Ver mi perfil                            │
-                │  [6] ⚙️  Modificar mi perfil                      │
-                ├──────────────────────────────────────────────────┤
-                │  [7] 🚪 Cerrar sesión                            │
-                ╰──────────────────────────────────────────────────╯
+                Menú principal
+                1.- Ver todas las viviendas en alquiler
+                2.- Ver todos los usuarios del sistema
+                3.- Ver todas las reservas de viviendas
+                4.- Cancelar una reserva
+                5.- Ver mi perfil
+                6.- Modificar mi perfil
+                7.- Cerrar sesión
                 """;
     }
 

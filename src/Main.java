@@ -18,10 +18,11 @@ void main() throws InterruptedException {
 
     String usuario = "", contrasenia = "", usuarioMod, contraseniaMod, contraseniaTecladoMod,
             direccionMod, tlfMod, emailMod, emailTecladoMod = "", nombreViv, localidadViv,
-            direccionViv, nombreVivMod, localidadVivMod, direccionVivMod;
+            direccionViv, nombreVivMod, localidadVivMod, direccionVivMod, nombreProp, contraseniaPropTeclado,
+            contraseniaProp, direccionProp, tlfProp, emailProp, emailPropTeclado = "";
 
     int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0, numHuespedesViv = 0, numHuespedesVivMod = 0,
-            opModViv = 0, opcionModVivienda = 0, opElegirViv = 0;
+            opModViv = 0, opcionModVivienda = 0, opElegirViv = 0, opcionModProp = 0;
 
     double precioNocheViv = 0, precioNocheVivMod = 0;
 
@@ -186,14 +187,14 @@ void main() throws InterruptedException {
 
                 opcionUser = Integer.parseInt(IO.readln("Elige opcion (1-6): "));
                 switch (opcionUser) {
-                    case 1://Buscar alojamientos
-                        IO.println("Opcion no disponible lo sentimos");
+                    case 1://Buscar alojamientos //TODO
+
                         break;
                     case 2://Ver reservas
                         Thread.sleep(1000);
                         IO.println(usuarioRef.verReservas());
                         break;
-                    case 3://Modificar reservas
+                    case 3://Modificar reservas //TODO
 
                         break;
                     case 4://Ver perfil
@@ -201,10 +202,8 @@ void main() throws InterruptedException {
                         break;
                     case 5://Modificar perfil
                         do {
-                            IO.println("****TU PERFIL****");
-                            IO.println(usuarioRef.pintaUsuario());
 
-                            //TODO:PONER MENUS EN UTILS PARA AHORRAR LINEAS
+                            IO.println(usuarioRef.pintaUsuario());
                             IO.println(Menus.editarUsuario());
                             opcionModPerfil = Integer.parseInt(IO.readln("👉 Elige una opción: "));
 
@@ -295,20 +294,19 @@ void main() throws InterruptedException {
                         IO.println(propRef.mostrarViviendas());
                         break;
                     case 2:
-                        //Switch y opciones diciendole nombre, localidad, direccion, numHuespedes, precioNoche, etc
-                        //Voy a añadir viviendas a modo de prueba
+
                         do {
 
                             IO.println("""
                                     1. Añadir viviendas
                                     2. Editar datos de tus viviendas
-                                    3. salir
+                                    3. Salir
                                     """);
                             opModViv = Integer.parseInt(IO.readln("Elige opcion (1-3): "));
 
                             switch (opModViv) {
                                 case 1:
-                                    if (propRef.getVivienda2() != null) {
+                                    if (propRef.getVivienda1() != null) {
                                         IO.println("Has alcanzado el maximo de numero de viviendas");
                                     } else {
                                         nombreViv = IO.readln("Introduce nombre de la vivienda: ");
@@ -319,11 +317,9 @@ void main() throws InterruptedException {
 
                                         Vivienda nuevaVivienda = new Vivienda(nombreViv, localidadViv, direccionViv,
                                                 numHuespedesViv, precioNocheViv);
-                                        if (propRef.getVivienda1() == null) {
-                                            propRef.setVivienda1(nuevaVivienda);
-                                        } else {
-                                            propRef.setVivienda2(nuevaVivienda);
-                                        }
+
+                                        propRef.setVivienda1(nuevaVivienda);
+
                                         IO.println("Vivienda añadida correctamente");
                                     }
                                     break;
@@ -333,12 +329,7 @@ void main() throws InterruptedException {
                                         IO.println("No hay viviendas disponibles");
                                     } else {
                                         vivRef = propRef.getVivienda1();
-                                        if (propRef.getVivienda2() != null) {
-                                            IO.println(propRef.mostrasViv1());
-                                            IO.println(propRef.mostrasViv2());
-                                            opElegirViv = Integer.parseInt(IO.readln("Introduce vivienda (1-2): "));
-                                            vivRef = (opElegirViv == 1) ? propRef.getVivienda1() : propRef.getVivienda2();
-                                        }
+
                                         do {
 
                                             IO.println(vivRef.pintaVivienda());
@@ -371,6 +362,7 @@ void main() throws InterruptedException {
                                                 case 5:
                                                     direccionVivMod = IO.readln("Introduce nueva direccion: ");
                                                     vivRef.setDireccion(direccionVivMod);
+                                                    IO.println("Direccion actualizada");
                                                     break;
                                                 case 6:
                                                     IO.println("Saliendo...");
@@ -397,11 +389,82 @@ void main() throws InterruptedException {
                         IO.println(propRef.verReservasViviendas());
                         Thread.sleep(1000);
                         break;
-                    case 4:
+                    case 4: //TODO
                         break;
                     case 5:
+                        IO.println(propRef.pintaPropietario());
                         break;
                     case 6:
+
+                        do {
+                            IO.println(propRef.pintaPropietario());
+                            IO.println(Menus.editarUsuario());
+                            opcionModProp = Integer.parseInt(IO.readln("👉 Elige una opción: "));
+
+                            switch (opcionModProp) {
+                                case 1:
+
+                                    IO.println("\nCAMBIAR NOMBRE\n");
+                                    nombreProp = IO.readln("Introduce nombre a cambiar: ");
+                                    propRef.setPropietario(nombreProp);
+                                    IO.println("Nombre de usuario cambiado");
+
+                                    break;
+                                case 2:
+
+                                    IO.println("\nCAMBIAR CONTRASEÑA\n");
+                                    contraseniaPropTeclado = IO.readln("Escribe tu contraseña actual: ");
+
+                                    if (contraseniaPropTeclado.equalsIgnoreCase(propRef.getContrasenia())) {
+
+                                        contraseniaProp = IO.readln("Introduce contraseña a cambiar: ");
+                                        propRef.setContrasenia(contraseniaProp);
+                                        IO.println("Contraseña cambiada");
+
+                                    } else IO.println("Contraseña incorrecta");
+
+                                    break;
+                                case 3:
+                                    IO.println("\nCAMBIAR EMAIL\n");
+                                    //Preguntamos email actual si ya hemos introducido uno
+                                    if (!propRef.getEmail().equalsIgnoreCase("")) {
+                                        emailPropTeclado = IO.readln("Introduce email actual: ");
+                                    }
+                                    if (emailPropTeclado.equalsIgnoreCase(propRef.getEmail()) ||
+                                            propRef.getEmail().equalsIgnoreCase("")) {
+                                        emailProp = IO.readln("Introduce nuevo email: ");
+                                        propRef.setEmail(emailProp);
+                                        IO.println("Email actualizado");
+                                    } else IO.println("Email incorrecto");
+
+
+                                    break;
+
+                                case 4:
+
+                                    IO.println("\nCAMBIAR TELEFONO\n");
+                                    tlfProp = IO.readln("Introduce telefono: ");
+                                    propRef.setTlf(tlfProp);
+                                    IO.println("Telefono actualizado");
+                                    break;
+
+                                case 5:
+
+                                    IO.println("\nCAMBIAR DIRECCION\n");
+                                    direccionProp = IO.readln("Introduce tu nueva direccion: ");
+                                    propRef.setDireccion(direccionProp);
+
+                                    break;
+                                case 6:
+
+                                    IO.println("Saliendo del sistema");
+
+                                    break;
+                                default:
+                                    IO.println("Opcion invalida");
+                            }
+                        } while (opcionModProp != 6);
+
                         break;
                     case 7:
                         IO.println("Cerrando sesion");

@@ -8,8 +8,7 @@ public class Propietario {
     private String email;
     private String direccion;
     private String tlf;
-    Vivienda vivienda1;
-    Vivienda vivienda2;
+    private Vivienda vivienda1;
 
     //Consgtructor
     public Propietario(String propietario, String contrasenia) {
@@ -21,7 +20,6 @@ public class Propietario {
         tlf = "";
         email = "";
         vivienda1 = null;
-        vivienda2 = null;
     }
 
     //Getters y setters
@@ -83,13 +81,6 @@ public class Propietario {
         this.vivienda1 = vivienda1;
     }
 
-    public Vivienda getVivienda2() {
-        return vivienda2;
-    }
-
-    public void setVivienda2(Vivienda vivienda2) {
-        this.vivienda2 = vivienda2;
-    }
 
     public String getEmail() {
         return email;
@@ -116,23 +107,9 @@ public class Propietario {
         } else {
             viviendas += "Vivienda: " + vivienda1.getNombre() + " (ID " + vivienda1.getCodigo() + " )";
         }
-        if (vivienda2 != null) {
-            viviendas += "\nVivienda: " + vivienda2.getNombre() + " (ID " + vivienda2.getCodigo() + " )";
-        }
         return viviendas;
     }
 
-    public String mostrasViv1 () {
-        return """
-                1. %s
-                """.formatted("Vivienda: " + vivienda1.getNombre() + " (ID " + vivienda1.getCodigo() + " )");
-    }
-
-    public String mostrasViv2 () {
-        return """
-                2. %s
-                """.formatted("Vivienda: " + vivienda2.getNombre() + " (ID " + vivienda2.getCodigo() + " )");
-    }
 
     public String verReservasViviendas () {
         String resViv = "";
@@ -148,14 +125,19 @@ public class Propietario {
 
         }
 
-        if (vivienda2 != null) {
-            if (vivienda2.getReserva1() != null) {
-                resViv += "ID Reserva: " + vivienda2.getReserva1().getCodigo() + ", Vivienda: " + vivienda2.getNombre() + " Usuario: " +vivienda2.usuarioReserva1();
-            }
-            if (vivienda2.getReserva2() != null) {
-                resViv += "ID Reserva: " + vivienda2.getReserva2().getCodigo() + ", Vivienda: " + vivienda2.getNombre() + " Usuario: " +vivienda2.usuarioReserva2();
-            }
-        }
         return resViv;
+    }
+
+    public String pintaPropietario () { //No se muestra contraseña porque seria fallo de seguridad
+        return """
+            ╭──────────────────────────────────────────╮
+            │  👤 PERFIL DE PROPIETARIO                │
+            ├──────────────────────────────────────────┤
+            │  • Nombre:    %-26s │
+            │  • Email:     %-26s │
+            │  • Teléfono:  %-26s │
+            │  • Dirección: %-26s │
+            ╰──────────────────────────────────────────╯
+            """.formatted(propietario, email, tlf, direccion);
     }
 }

@@ -1,5 +1,7 @@
 package Models;
 
+import java.time.LocalDate;
+
 public class Usuario {
 
     //Creacion de los atributos
@@ -149,6 +151,7 @@ public class Usuario {
             ╰──────────────────────────────────────────╯
             """.formatted(usuario, email, tlf, direccion);
     }
+
 
 
 
