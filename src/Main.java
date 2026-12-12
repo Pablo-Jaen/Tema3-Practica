@@ -19,9 +19,12 @@ void main() throws InterruptedException {
     String usuario = "", contrasenia = "", usuarioMod, contraseniaMod, contraseniaTecladoMod,
             direccionMod, tlfMod, emailMod, emailTecladoMod = "", nombreViv, localidadViv,
             direccionViv, nombreVivMod, localidadVivMod, direccionVivMod;
-    int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0, numHuespedesViv = 0, numHuespedesVivMod = 0, opModViv = 0, opcionModVivienda = 0,
-            opElegirViv = 0;
+
+    int op, op2, opcionUser = 0, opcionProp = 0, opcionModPerfil = 0, numHuespedesViv = 0, numHuespedesVivMod = 0,
+            opModViv = 0, opcionModVivienda = 0, opElegirViv = 0;
+
     double precioNocheViv = 0, precioNocheVivMod = 0;
+
     boolean ejecutar = true, logueado = false;
 
     //Opcion mod lo usamos para modificar el usuario (los que tenga mod igual)
@@ -31,15 +34,7 @@ void main() throws InterruptedException {
         IO.println(Menus.logo());
 
         do {
-            op = Integer.parseInt(IO.readln("""
-                    ╭────────────────────────────────────╮
-                    │     🔐 SISTEMA DE INICIO DE SESIÓN │
-                    ├────────────────────────────────────┤
-                    │  [1] 🔑 Iniciar Sesión             │
-                    │  [2] 📝 Registrarse                │
-                    │  [3] 🚪 Salir                      │
-                    ╰────────────────────────────────────╯
-                    👉 Elige una opción:\s"""));
+            op = Integer.parseInt(IO.readln(Menus.menuInicioSesion() + "👉 Elige una opción: "));
 
             switch (op) {
                 case 1: {
@@ -53,16 +48,20 @@ void main() throws InterruptedException {
                             usuario = IO.readln("Introduce usuario: ");
                             contrasenia = IO.readln("Introduce contraseña: ");
 
-                            if (user1 != null && user1.getUsuario().equalsIgnoreCase(usuario) && user1.getContrasenia().equals(contrasenia)) {
+                            if (user1 != null && user1.getUsuario().equalsIgnoreCase(usuario) &&
+                                    user1.getContrasenia().equals(contrasenia)) {
                                 usuarioRef = user1;
                                 logueado = true;
-                            } else if (user2 != null && user2.getUsuario().equalsIgnoreCase(usuario) && user2.getContrasenia().equals(contrasenia)) {
+                            } else if (user2 != null && user2.getUsuario().equalsIgnoreCase(usuario) &&
+                                    user2.getContrasenia().equals(contrasenia)) {
                                 usuarioRef = user2;
                                 logueado = true;
-                            } else if (prop1 != null && prop1.getPropietario().equalsIgnoreCase(usuario) && prop1.getContrasenia().equals(contrasenia)) {
+                            } else if (prop1 != null && prop1.getPropietario().equalsIgnoreCase(usuario) &&
+                                    prop1.getContrasenia().equals(contrasenia)) {
                                 propRef = prop1;
                                 logueado = true;
-                            } else if (prop2 != null && prop2.getPropietario().equalsIgnoreCase(usuario) && prop2.getContrasenia().equals(contrasenia)) {
+                            } else if (prop2 != null && prop2.getPropietario().equalsIgnoreCase(usuario) &&
+                                    prop2.getContrasenia().equals(contrasenia)) {
                                 propRef = prop2;
                                 logueado = true;
                             } else {
@@ -318,15 +317,14 @@ void main() throws InterruptedException {
                                         numHuespedesViv = Integer.parseInt(IO.readln("Introduce numero de huespedes: "));
                                         precioNocheViv = Double.parseDouble(IO.readln("Introduce precio por noche: "));
 
+                                        Vivienda nuevaVivienda = new Vivienda(nombreViv, localidadViv, direccionViv,
+                                                numHuespedesViv, precioNocheViv);
                                         if (propRef.getVivienda1() == null) {
-                                            Vivienda nuevaVivienda = new Vivienda(nombreViv, localidadViv, direccionViv, numHuespedesViv, precioNocheViv);
                                             propRef.setVivienda1(nuevaVivienda);
-                                            IO.println("Vivienda añadida correctamente");
-                                        } else if (propRef.getVivienda2() == null) {
-                                            Vivienda nuevaVivienda = new Vivienda(nombreViv, localidadViv, direccionViv, numHuespedesViv, precioNocheViv);
+                                        } else {
                                             propRef.setVivienda2(nuevaVivienda);
-                                            IO.println("Vivienda añadida correctamente");
                                         }
+                                        IO.println("Vivienda añadida correctamente");
                                     }
                                     break;
                                 case 2:
