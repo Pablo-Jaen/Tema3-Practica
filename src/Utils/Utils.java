@@ -10,4 +10,12 @@ public class Utils {
         return espacios;
     }
 
+    public static void pausa(int ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }

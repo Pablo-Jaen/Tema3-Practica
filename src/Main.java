@@ -4,7 +4,7 @@ import Menus.Menus;
 import Models.Vivienda;
 import Utils.Utils;
 
-void main() throws InterruptedException {
+void main()  {
 
     Usuario usuarioRef = null;
     Usuario user1 = null;
@@ -148,7 +148,7 @@ void main() throws InterruptedException {
                                 }
                                 case 3: {
                                     IO.println("Volviendo...");
-                                    Thread.sleep(500);
+                                    Utils.pausa(500);
                                     break;
                                 }
                                 default:
@@ -193,7 +193,7 @@ void main() throws InterruptedException {
 
                         break;
                     case 2://Ver reservas
-                        Thread.sleep(1000);
+                        Utils.pausa(1000);
                         IO.println(usuarioRef.verReservas());
                         break;
                     case 3://Modificar reservas //TODO
@@ -275,7 +275,7 @@ void main() throws InterruptedException {
                         break;
                     case 6://Cerrar sesion
                         IO.println("Cerrando sesion");
-                        Thread.sleep(1500);
+                        Utils.pausa(1500);
                         logueado = false;
                         usuarioRef = null;
                         break;
@@ -373,7 +373,7 @@ void main() throws InterruptedException {
                                                     IO.println("Opcion invalida");
                                             }
 
-                                            Thread.sleep(1000);
+                                            Utils.pausa(1000);
                                         } while (opcionModVivienda != 6);
                                     }   //llave else
                                     break;
@@ -389,7 +389,7 @@ void main() throws InterruptedException {
                         break;
                     case 3:
                         IO.println(propRef.verReservasViviendas());
-                        Thread.sleep(1000);
+                        Utils.pausa(1000);
                         break;
                     case 4: //TODO
                         break;
@@ -470,7 +470,7 @@ void main() throws InterruptedException {
                         break;
                     case 7:
                         IO.println("Cerrando sesion");
-                        Thread.sleep(1500);
+                        Utils.pausa(1500);
                         propRef = null;
                         logueado = false;
                         break;
