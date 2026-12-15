@@ -157,4 +157,7 @@ public class Vivienda {
         return huespedes <= this.numHuespedes;
     }
 
+    /*public boolean estaDisponible (LocalDate inicio, LocalDate fin) {
+
+    }*/
 }
