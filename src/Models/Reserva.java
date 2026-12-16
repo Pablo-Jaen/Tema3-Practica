@@ -1,9 +1,13 @@
 package Models;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
 public class Reserva {
+    //Formato de fecha dd/MM/yyyy, el mismo para todas las reservas
+    private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
     private int codigo = 0;
     private static int reservasCreadas = 0;
     private Usuario usuario;
@@ -114,8 +118,23 @@ public class Reserva {
 
     //Otros metodos
 
-    public String titularReserva () {
-        return String.valueOf(getUsuario());
+    public String titularReserva() {
+        return usuario.getUsuario();
+    }
+
+    //toString
+    @Override
+    public String toString() {
+        return "=== Reserva con ID: " + codigo + " ===\n"
+                //Pongo solo el nombre del usuario y de la vivienda, no el objeto entero
+                + "Usuario: " + usuario.getUsuario() + "\n"
+                + "Vivienda: " + vivienda.getNombre() + " (ID: " + vivienda.getCodigo() + ")\n"
+                + "Noches: " + numNoches + "\n"
+                //Las fechas las paso a texto con el formato de arriba
+                + "Entrada: " + fechaEntrada.format(FORMATO) + "\n"
+                + "Salida: " + fechaSalida.format(FORMATO) + "\n"
+                + "Huéspedes: " + numHuespedes + "\n"
+                + "Precio por noche: " + precioNoche + " € · Precio total: " + precioTotal + " €";
     }
 
 }

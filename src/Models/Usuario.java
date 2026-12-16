@@ -116,59 +116,83 @@ public class Usuario {
     //Otros metodos
 
     //Metodo para saber si se pueden crear usuarios o ya hemos llegado al maximo
-    public static boolean crearUsuarios () {
+    public static boolean crearUsuarios() {
         if (usuarioCreados >= 2) return false;
         return true;
     }
 
-    public static boolean hayUsuarios () {
+    public static boolean hayUsuarios() {
         if (usuarioCreados == 0) return false;
         return true;
     }
-    public String verReservas () {
+
+    //Guarda la reserva en el primer hueco libre del usuario
+    //Devuelve false si ya tiene las dos reservas y no se puede guardar
+    public boolean anadirReserva(Reserva reserva) {
+        if (reserva1 == null) {
+            reserva1 = reserva;
+            return true;
+        }
+        if (reserva2 == null) {
+            reserva2 = reserva;
+            return true;
+        }
+        return false;
+    }
+
+    //Quita la reserva del usuario, comparando si es el mismo objeto
+    //Devuelve false si el usuario no tenia esa reserva
+    public boolean quitarReserva(Reserva reserva) {
+        if (reserva1 == reserva) {
+            reserva1 = null;
+            return true;
+        }
+        if (reserva2 == reserva) {
+            reserva2 = null;
+            return true;
+        }
+        return false;
+    }
+
+    public String verReservas() {
         String reservas = "";
-        if (reserva1 == null) reservas = "No hay reservas realizadas";
         if (reserva1 != null) {
-            reservas += "Reserva "+ reserva1.getCodigo() + ", usuario: "
-                    + usuario + ", vivienda: " + reserva1.getVivienda();
-            if (reserva2 != null) {
-                reservas += "Reserva "+ reserva2.getCodigo() + ", usuario: "
-                        + usuario + ", vivienda: " + reserva2.getVivienda();
-            }
+            reservas += "Reserva " + reserva1.getCodigo() + ", usuario: "
+                    + usuario + ", vivienda: " + reserva1.getVivienda().getNombre();
+        }
+        if (reserva2 != null) {
+            //Si ya hay una reserva escrita, la segunda va en otra linea
+            if (reserva1 != null) reservas += "\n";
+            reservas += "Reserva " + reserva2.getCodigo() + ", usuario: "
+                    + usuario + ", vivienda: " + reserva2.getVivienda().getNombre();
+        }
+        if (reserva1 == null && reserva2 == null) {
+            reservas = "No hay reservas realizadas";
         }
         return reservas;
     }
 
-    public String pintaUsuario () { //No se muestra contraseña porque seria fallo de seguridad
+    public String pintaUsuario() { //No se muestra contraseña porque seria fallo de seguridad
         return """
-            ╭──────────────────────────────────────────╮
-            │  👤 PERFIL DE USUARIO                    │
-            ├──────────────────────────────────────────┤
-            │  • Usuario:   %-26s │
-            │  • Email:     %-26s │
-            │  • Teléfono:  %-26s │
-            │  • Dirección: %-26s │
-            ╰──────────────────────────────────────────╯
-            """.formatted(usuario, email, tlf, direccion);
+                ╭──────────────────────────────────────────╮
+                │  👤 PERFIL DE USUARIO                    │
+                ├──────────────────────────────────────────┤
+                │  • Usuario:   %-26s │
+                │  • Email:     %-26s │
+                │  • Teléfono:  %-26s │
+                │  • Dirección: %-26s │
+                ╰──────────────────────────────────────────╯
+                """.formatted(usuario, email, tlf, direccion);
     }
 
 
-
-
-
     //toString
-
     @Override
     public String toString() {
-        return "Usuario{" +
-                "codigo=" + codigo +
-                ", usuario='" + usuario + '\'' +
-                ", contrasenia='" + contrasenia + '\'' +
-                ", Direccion='" + direccion + '\'' +
-                ", tlf='" + tlf + '\'' +
-                ", esAdmin=" + esAdmin +
-                ", reserva1=" + reserva1 +
-                ", reserva2=" + reserva2 +
-                '}';
+        return "=== Usuario con ID: " + codigo + " ===\n"
+                + "Usuario: " + usuario + "\n"
+                + "Email: " + email + "\n"
+                + "Teléfono: " + tlf + "\n"
+                + "Dirección: " + direccion;
     }
 }

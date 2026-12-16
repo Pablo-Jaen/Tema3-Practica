@@ -124,7 +124,7 @@ public class Vivienda {
 
     //Otros metodos
 
-    public String usuarioReserva1 () {
+    public String usuarioReserva1() {
         String titular = "";
         if (reserva1 != null) {
             titular = reserva1.titularReserva();
@@ -132,29 +132,54 @@ public class Vivienda {
         return titular;
     }
 
-    public String usuarioReserva2 () {
+    public String usuarioReserva2() {
         String titular = "";
         if (reserva2 != null) {
             titular = reserva2.titularReserva();
         }
         return titular;
     }
-    public String pintaVivienda () {
+
+    //Guarda la reserva en el primer hueco libre de la vivienda
+    //Devuelve false si ya tiene las dos reservas y no se puede guardar
+    public boolean anadirReserva(Reserva reserva) {
+        if (reserva1 == null) {
+            reserva1 = reserva;
+            return true;
+        }
+        if (reserva2 == null) {
+            reserva2 = reserva;
+            return true;
+        }
+        return false;
+    }
+
+    public String pintaVivienda() {
         return """
-            ╭──────────────────────────────────────────╮
-            │  👤 TU VIVIENDA                          │
-            ├──────────────────────────────────────────┤
-            │  • Nombre:            %s                 │
-            │  • Localidad:         %s                 │
-            │  • Precio por noche:  %.2f               │
-            │  • Num huespedes:     %d                 │
-            │  • Direccion:         %s                 │
-            ╰──────────────────────────────────────────╯
-            """.formatted(nombre, localidad, precioNoche, numHuespedes, direccion);
+                ╭──────────────────────────────────────────╮
+                │  👤 TU VIVIENDA                          │
+                ├──────────────────────────────────────────┤
+                │  • Nombre:            %s                 │
+                │  • Localidad:         %s                 │
+                │  • Precio por noche:  %.2f               │
+                │  • Num huespedes:     %d                 │
+                │  • Direccion:         %s                 │
+                ╰──────────────────────────────────────────╯
+                """.formatted(nombre, localidad, precioNoche, numHuespedes, direccion);
     }
 
     public boolean cabenHuespedes(int huespedes) {
         return huespedes <= this.numHuespedes;
+    }
+
+    //toString
+    @Override
+    public String toString() {
+        return "=== Alojamiento con ID: " + codigo + " ===\n"
+                + "Vivienda: " + nombre + "\n"
+                + "Dirección: " + direccion + "\n"
+                + "Número de huéspedes máximo: " + numHuespedes + "\n"
+                + "Precio por noche: " + precioNoche + " €";
     }
 
 }

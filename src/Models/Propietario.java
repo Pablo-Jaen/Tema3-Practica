@@ -91,16 +91,17 @@ public class Propietario {
     }
 
     //Otros metodos
-    public static boolean crearPropietarios () {
+    public static boolean crearPropietarios() {
         if (propietariosCreados >= 2) return false;
         return true;
     }
 
-    public static boolean haypropietarios () {
+    public static boolean haypropietarios() {
         if (propietariosCreados == 0) return false;
         return true;
     }
-    public String mostrarViviendas () {
+
+    public String mostrarViviendas() {
         String viviendas = "";
         if (vivienda1 == null) {
             return "No hay viviendas disponibles";
@@ -111,9 +112,9 @@ public class Propietario {
     }
 
 
-    public String verReservasViviendas () {
+    public String verReservasViviendas() {
         String resViv = "";
-        if (vivienda1 == null){
+        if (vivienda1 == null) {
             return "No hay viviendas creadas";
         } else {
             if (vivienda1.getReserva1() != null) {
@@ -128,16 +129,26 @@ public class Propietario {
         return resViv;
     }
 
-    public String pintaPropietario () { //No se muestra contraseña porque seria fallo de seguridad
+    public String pintaPropietario() { //No se muestra contraseña porque seria fallo de seguridad
         return """
-            ╭──────────────────────────────────────────╮
-            │  👤 PERFIL DE PROPIETARIO                │
-            ├──────────────────────────────────────────┤
-            │  • Nombre:    %-26s │
-            │  • Email:     %-26s │
-            │  • Teléfono:  %-26s │
-            │  • Dirección: %-26s │
-            ╰──────────────────────────────────────────╯
-            """.formatted(propietario, email, tlf, direccion);
+                ╭──────────────────────────────────────────╮
+                │  👤 PERFIL DE PROPIETARIO                │
+                ├──────────────────────────────────────────┤
+                │  • Nombre:    %-26s │
+                │  • Email:     %-26s │
+                │  • Teléfono:  %-26s │
+                │  • Dirección: %-26s │
+                ╰──────────────────────────────────────────╯
+                """.formatted(propietario, email, tlf, direccion);
+    }
+
+    //toString
+    @Override
+    public String toString() {
+        return "=== Propietario con ID: " + codigo + " ===\n"
+                + "Nombre: " + propietario + "\n"
+                + "Email: " + email + "\n"
+                + "Teléfono: " + tlf + "\n"
+                + "Dirección: " + direccion;
     }
 }
