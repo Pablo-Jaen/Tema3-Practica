@@ -3,6 +3,7 @@ import Models.Usuario;
 import Menus.Menus;
 import Models.Vivienda;
 import Utils.Utils;
+import java.time.LocalDate;
 
 void main()  {
 
@@ -25,6 +26,10 @@ void main()  {
             opModViv = 0, opcionModVivienda = 0, opElegirViv = 0, opcionModProp = 0;
 
     double precioNocheViv = 0, precioNocheVivMod = 0;
+
+    //Variables para pedir las fechas por teclado
+    int anio = 0, mes = 0, dia = 0, diasDelMes = 0;
+    LocalDate inicio = null, fin = null;
 
     boolean ejecutar = true, logueado = false;
 
@@ -392,10 +397,61 @@ void main()  {
                         Utils.pausa(1000);
                         break;
                     case 4: //ESTABLECER PERIODO NO DISPONIBILIDAD
-                        LocalDate inicio, fin;
+                        //Las variables inicio, fin, anio, mes y dia estan declaradas al principio de main
                         IO.println("=== ESTABLECER PERIODO DE NO DISPONIBILIDAD ===");
-                        inicio = LocalDate.parse(IO.readln("Introduce fecha de inicio de no disponible: "));
-                        fin = LocalDate.parse(IO.readln("Introduce fecha de fin de no disponible: "));
+                        if (propRef.getVivienda1() == null) {
+                            IO.println("No tienes ninguna vivienda en alquiler");
+                        } else {
+                            //Fecha de inicio: se pide año, mes y dia, y cada numero se comprueba al escribirlo
+                            IO.println("Fecha de inicio:");
+                            do {
+                                anio = Integer.parseInt(IO.readln("Año: "));
+                                if (anio < 2026 || anio > 2100) IO.println("El año tiene que estar entre 2026 y 2100");
+                            } while (anio < 2026 || anio > 2100);
+
+                            do {
+                                mes = Integer.parseInt(IO.readln("Mes (1-12): "));
+                                if (mes < 1 || mes > 12) IO.println("El mes tiene que estar entre 1 y 12");
+                            } while (mes < 1 || mes > 12);
+
+                            //Con el año y el mes ya sabemos cuantos dias tiene ese mes
+                            diasDelMes = LocalDate.of(anio, mes, 1).lengthOfMonth();
+                            do {
+                                dia = Integer.parseInt(IO.readln("Dia (1-" + diasDelMes + "): "));
+                                if (dia < 1 || dia > diasDelMes) IO.println("Ese dia no existe en ese mes");
+                            } while (dia < 1 || dia > diasDelMes);
+
+                            inicio = LocalDate.of(anio, mes, dia);
+
+                            //Fecha de fin: el mismo proceso
+                            IO.println("Fecha de fin:");
+                            do {
+                                anio = Integer.parseInt(IO.readln("Año: "));
+                                if (anio < 2026 || anio > 2100) IO.println("El año tiene que estar entre 2026 y 2100");
+                            } while (anio < 2026 || anio > 2100);
+
+                            do {
+                                mes = Integer.parseInt(IO.readln("Mes (1-12): "));
+                                if (mes < 1 || mes > 12) IO.println("El mes tiene que estar entre 1 y 12");
+                            } while (mes < 1 || mes > 12);
+
+                            diasDelMes = LocalDate.of(anio, mes, 1).lengthOfMonth();
+                            do {
+                                dia = Integer.parseInt(IO.readln("Dia (1-" + diasDelMes + "): "));
+                                if (dia < 1 || dia > diasDelMes) IO.println("Ese dia no existe en ese mes");
+                            } while (dia < 1 || dia > diasDelMes);
+
+                            fin = LocalDate.of(anio, mes, dia);
+
+                            if (fin.isBefore(inicio)) {
+                                IO.println("La fecha de fin no puede ser anterior a la de inicio");
+                            } else {
+                                //Guardamos las dos fechas a la vez, que es lo que espera estaLibre()
+                                propRef.getVivienda1().setNoDisponibleInicio(inicio);
+                                propRef.getVivienda1().setNoDisponibleFin(fin);
+                                IO.println("Periodo no disponible establecido");
+                            }
+                        }
 
 
                         break;

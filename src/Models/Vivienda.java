@@ -154,6 +154,20 @@ public class Vivienda {
         return false;
     }
 
+    //Quita la reserva de la vivienda, comparando si es el mismo objeto
+    //Devuelve false si la vivienda no tenia esa reserva
+    public boolean quitarReserva(Reserva reserva) {
+        if (reserva1 == reserva) {
+            reserva1 = null;
+            return true;
+        }
+        if (reserva2 == reserva) {
+            reserva2 = null;
+            return true;
+        }
+        return false;
+    }
+
     public String pintaVivienda() {
         return """
                 ╭──────────────────────────────────────────╮
@@ -170,6 +184,27 @@ public class Vivienda {
 
     public boolean cabenHuespedes(int huespedes) {
         return huespedes <= this.numHuespedes;
+    }
+
+    //Dice si la vivienda esta libre entre las dos fechas
+    //No esta libre si se solapa con alguna reserva o con el periodo no disponible
+    public boolean estaLibre(LocalDate entrada, LocalDate salida) {
+        //Miramos si se solapa con la primera reserva
+        if (reserva1 != null && !entrada.isAfter(reserva1.getFechaSalida())
+                && !salida.isBefore(reserva1.getFechaEntrada())) {
+            return false;
+        }
+        //Miramos si se solapa con la segunda reserva
+        if (reserva2 != null && !entrada.isAfter(reserva2.getFechaSalida())
+                && !salida.isBefore(reserva2.getFechaEntrada())) {
+            return false;
+        }
+        //Miramos si se solapa con el periodo que ha marcado el propietario
+        if (noDisponibleInicio != null && !entrada.isAfter(noDisponibleFin)
+                && !salida.isBefore(noDisponibleInicio)) {
+            return false;
+        }
+        return true;
     }
 
     //toString
