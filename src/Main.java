@@ -292,10 +292,10 @@ void main()  {
                 opcionProp = Integer.parseInt(IO.readln("Elige una opcion (1-7): "));
 
                 switch (opcionProp) {
-                    case 1:
+                    case 1: //VER MIS VIVIENDAS EN ALQUILER
                         IO.println(propRef.mostrarViviendas());
                         break;
-                    case 2:
+                    case 2://EDITAR MIS VIVIENDAS
 
                         do {
 
@@ -387,16 +387,22 @@ void main()  {
 
 
                         break;
-                    case 3:
+                    case 3: //VER RESERVAS DE MIS VIVIENDAS
                         IO.println(propRef.verReservasViviendas());
                         Utils.pausa(1000);
                         break;
-                    case 4: //TODO
+                    case 4: //ESTABLECER PERIODO NO DISPONIBILIDAD
+                        LocalDate inicio, fin;
+                        IO.println("=== ESTABLECER PERIODO DE NO DISPONIBILIDAD ===");
+                        inicio = LocalDate.parse(IO.readln("Introduce fecha de inicio de no disponible: "));
+                        fin = LocalDate.parse(IO.readln("Introduce fecha de fin de no disponible: "));
+
+
                         break;
-                    case 5:
+                    case 5://VER PROPIETARIO
                         IO.println(propRef.pintaPropietario());
                         break;
-                    case 6:
+                    case 6://EDITAR PROPIETARIO
 
                         do {
                             IO.println(propRef.pintaPropietario());
@@ -468,7 +474,7 @@ void main()  {
                         } while (opcionModProp != 6);
 
                         break;
-                    case 7:
+                    case 7://SALIR
                         IO.println("Cerrando sesion");
                         Utils.pausa(1500);
                         propRef = null;
