@@ -98,3 +98,5 @@ Esto suele pasar por dos motivos:
 Esto significa que el archivo se ha guardado con una extensión oculta errónea (por ejemplo, `ejecutar.bat.txt`).
 
 * **Solución:** En la ventana de la carpeta, ve al menú superior **Ver > Mostrar > Extensiones de nombre de archivo**. Borra el `.txt` del final del nombre y acepta el aviso de Windows.
+
+DOCUMENTACION PROYECTO Y UML ESTAN UBICADOS EN EL REPOSITORIO
