@@ -15,19 +15,23 @@ public class Vivienda {
     private Reserva reserva1;
     private Reserva reserva2;
 
+    //Constructor
+
     public Vivienda(String nombre, String localidad, String direccion, int numHuespedes, double precioNoche) {
         contadorViviendas++;
-        this.codigo = contadorViviendas;
+        codigo = contadorViviendas;
         this.nombre = nombre;
         this.localidad = localidad;
         this.direccion = direccion;
         this.numHuespedes = numHuespedes;
         this.precioNoche = precioNoche;
-        this.noDisponibleInicio = null;
-        this.noDisponibleFin = null;
-        this.reserva1 = null;
-        this.reserva2 = null;
+        noDisponibleInicio = null;
+        noDisponibleFin = null;
+        reserva1 = null;
+        reserva2 = null;
     }
+
+    //Getters y setters
 
     public int getCodigo() {
         return codigo;
@@ -117,7 +121,10 @@ public class Vivienda {
         this.reserva2 = reserva2;
     }
 
-    public String usuarioReserva1() {
+
+    //Otros metodos
+
+    public String usuarioReserva1 () {
         String titular = "";
         if (reserva1 != null) {
             titular = reserva1.titularReserva();
@@ -125,100 +132,32 @@ public class Vivienda {
         return titular;
     }
 
-    public String usuarioReserva2() {
+    public String usuarioReserva2 () {
         String titular = "";
         if (reserva2 != null) {
             titular = reserva2.titularReserva();
         }
         return titular;
     }
-
-    public boolean tieneHuecoReserva() {
-        return reserva1 == null || reserva2 == null;
-    }
-
-    public boolean anadirReserva(Reserva reserva) {
-        if (reserva1 == null) {
-            reserva1 = reserva;
-            return true;
-        }
-        if (reserva2 == null) {
-            reserva2 = reserva;
-            return true;
-        }
-        return false;
-    }
-
-    public boolean quitarReserva(Reserva reserva) {
-        if (reserva1 == reserva) {
-            reserva1 = null;
-            return true;
-        }
-        if (reserva2 == reserva) {
-            reserva2 = null;
-            return true;
-        }
-        return false;
-    }
-
-    public Reserva buscarReservaPorCodigo(int codigoReserva) {
-        if (reserva1 != null && reserva1.getCodigo() == codigoReserva) {
-            return reserva1;
-        }
-        if (reserva2 != null && reserva2.getCodigo() == codigoReserva) {
-            return reserva2;
-        }
-        return null;
-    }
-
-    public String pintaVivienda() {
+    public String pintaVivienda () {
         return """
-                ╭──────────────────────────────────────────╮
-                │  🏠 TU VIVIENDA                          │
-                ├──────────────────────────────────────────┤
-                │  • Nombre:            %-18s │
-                │  • Localidad:         %-18s │
-                │  • Precio por noche:  %-18.2f │
-                │  • Num huespedes:     %-18d │
-                │  • Direccion:         %-18s │
-                ╰──────────────────────────────────────────╯
-                """.formatted(nombre, localidad, precioNoche, numHuespedes, direccion);
+            ╭──────────────────────────────────────────╮
+            │  👤 TU VIVIENDA                          │
+            ├──────────────────────────────────────────┤
+            │  • Nombre:            %s                 │
+            │  • Localidad:         %s                 │
+            │  • Precio por noche:  %.2f               │
+            │  • Num huespedes:     %d                 │
+            │  • Direccion:         %s                 │
+            ╰──────────────────────────────────────────╯
+            """.formatted(nombre, localidad, precioNoche, numHuespedes, direccion);
     }
 
     public boolean cabenHuespedes(int huespedes) {
         return huespedes <= this.numHuespedes;
     }
 
-    // Comprueba si esta libre entre dos fechas (ignorando opcionalmente una reserva al modificar)
-    public boolean estaLibre(LocalDate entrada, LocalDate salida) {
-        return estaLibreExcluyendo(entrada, salida, null);
-    }
+    /*public boolean estaDisponible (LocalDate inicio, LocalDate fin) {
 
-    public boolean estaLibreExcluyendo(LocalDate entrada, LocalDate salida, Reserva reservaIgnorada) {
-        if (reserva1 != null && reserva1 != reservaIgnorada
-                && !entrada.isAfter(reserva1.getFechaSalida())
-                && !salida.isBefore(reserva1.getFechaEntrada())) {
-            return false;
-        }
-        if (reserva2 != null && reserva2 != reservaIgnorada
-                && !entrada.isAfter(reserva2.getFechaSalida())
-                && !salida.isBefore(reserva2.getFechaEntrada())) {
-            return false;
-        }
-        if (noDisponibleInicio != null && noDisponibleFin != null
-                && !entrada.isAfter(noDisponibleFin)
-                && !salida.isBefore(noDisponibleInicio)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "=== Alojamiento con ID: " + codigo + " ===\n"
-                + "Vivienda: " + nombre + "\n"
-                + "Dirección: " + direccion + "\n"
-                + "Número de huéspedes máximo: " + numHuespedes + "\n"
-                + "Precio por noche: " + precioNoche + " €";
-    }
+    }*/
 }

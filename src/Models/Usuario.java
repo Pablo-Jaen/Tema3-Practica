@@ -1,7 +1,10 @@
 package Models;
 
+import java.time.LocalDate;
+
 public class Usuario {
 
+    //Creacion de los atributos
     private int codigo = 0;
     private static int usuarioCreados = 0;
     private String usuario;
@@ -9,20 +12,25 @@ public class Usuario {
     private String email;
     private String direccion;
     private String tlf;
+    private boolean esAdmin;
     private Reserva reserva1;
     private Reserva reserva2;
 
+    //Constructor
     public Usuario(String usuario, String contrasenia) {
         usuarioCreados++;
         this.codigo = usuarioCreados;
         this.usuario = usuario;
         this.contrasenia = contrasenia;
-        this.email = "";
-        this.direccion = "";
-        this.tlf = "";
-        this.reserva1 = null;
-        this.reserva2 = null;
+        email = "";
+        esAdmin = false;
+        direccion = "";
+        tlf = "";
+        reserva1 = null;
+        reserva2 = null;
     }
+
+    //Getters y setters
 
     public int getCodigo() {
         return codigo;
@@ -80,6 +88,14 @@ public class Usuario {
         this.tlf = tlf;
     }
 
+    public boolean isEsAdmin() {
+        return esAdmin;
+    }
+
+    public void setEsAdmin(boolean esAdmin) {
+        this.esAdmin = esAdmin;
+    }
+
     public Reserva getReserva1() {
         return reserva1;
     }
@@ -96,86 +112,63 @@ public class Usuario {
         this.reserva2 = reserva2;
     }
 
-    public static boolean crearUsuarios() {
-        return usuarioCreados < 2;
+
+    //Otros metodos
+
+    //Metodo para saber si se pueden crear usuarios o ya hemos llegado al maximo
+    public static boolean crearUsuarios () {
+        if (usuarioCreados >= 2) return false;
+        return true;
     }
 
-    public static boolean hayUsuarios() {
-        return usuarioCreados > 0;
+    public static boolean hayUsuarios () {
+        if (usuarioCreados == 0) return false;
+        return true;
     }
-
-    public boolean tieneHuecoReserva() {
-        return reserva1 == null || reserva2 == null;
-    }
-
-    public boolean anadirReserva(Reserva reserva) {
-        if (reserva1 == null) {
-            reserva1 = reserva;
-            return true;
-        }
-        if (reserva2 == null) {
-            reserva2 = reserva;
-            return true;
-        }
-        return false;
-    }
-
-    public boolean quitarReserva(Reserva reserva) {
-        if (reserva1 == reserva) {
-            reserva1 = null;
-            return true;
-        }
-        if (reserva2 == reserva) {
-            reserva2 = null;
-            return true;
-        }
-        return false;
-    }
-
-    public Reserva buscarReservaPorCodigo(int codigoReserva) {
-        if (reserva1 != null && reserva1.getCodigo() == codigoReserva) {
-            return reserva1;
-        }
-        if (reserva2 != null && reserva2.getCodigo() == codigoReserva) {
-            return reserva2;
-        }
-        return null;
-    }
-
-    public String verReservas() {
+    public String verReservas () {
         String reservas = "";
+        if (reserva1 == null) reservas = "No hay reservas realizadas";
         if (reserva1 != null) {
-            reservas += reserva1.toString();
-        }
-        if (reserva2 != null) {
-            if (reserva1 != null) reservas += "\n\n";
-            reservas += reserva2.toString();
-        }
-        if (reserva1 == null && reserva2 == null) {
-            reservas = "No hay reservas realizadas";
+            reservas += "Reserva "+ reserva1.getCodigo() + ", usuario: "
+                    + usuario + ", vivienda: " + reserva1.getVivienda();
+            if (reserva2 != null) {
+                reservas += "Reserva "+ reserva2.getCodigo() + ", usuario: "
+                        + usuario + ", vivienda: " + reserva2.getVivienda();
+            }
         }
         return reservas;
     }
 
-    public String pintaUsuario() {
+    public String pintaUsuario () { //No se muestra contraseña porque seria fallo de seguridad
         return """
-                ╭──────────────────────────────────────────╮
-                │  👤 PERFIL DE USUARIO                    │
-                ├──────────────────────────────────────────┤
-                │  • Usuario:   %-26s │
-                │  • Email:     %-26s │
-                │  • Teléfono:  %-26s │
-                │  • Dirección: %-26s │
-                ╰──────────────────────────────────────────╯
-                """.formatted(usuario, email, tlf, direccion);
+            ╭──────────────────────────────────────────╮
+            │  👤 PERFIL DE USUARIO                    │
+            ├──────────────────────────────────────────┤
+            │  • Usuario:   %-26s │
+            │  • Email:     %-26s │
+            │  • Teléfono:  %-26s │
+            │  • Dirección: %-26s │
+            ╰──────────────────────────────────────────╯
+            """.formatted(usuario, email, tlf, direccion);
     }
+
+
+
+
+
+    //toString
 
     @Override
     public String toString() {
-        return "=== Usuario con ID: " + codigo + " ===\n"
-                + "Usuario: " + usuario + "\n"
-                + "Email: " + email + "\n"
-                + "Teléfono: " + tlf + "\n"
-                + "Dirección: " + direccion;
+        return "Usuario{" +
+                "codigo=" + codigo +
+                ", usuario='" + usuario + '\'' +
+                ", contrasenia='" + contrasenia + '\'' +
+                ", Direccion='" + direccion + '\'' +
+                ", tlf='" + tlf + '\'' +
+                ", esAdmin=" + esAdmin +
+                ", reserva1=" + reserva1 +
+                ", reserva2=" + reserva2 +
+                '}';
     }
 }
