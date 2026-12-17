@@ -32,10 +32,8 @@ java -version
 
 ### Paso 1.2: Descargar e instalar Java
 
-1. Abre tu navegador de internet (Chrome, Edge, etc.) y busca JRE JAVA o entra en este enlace: https://www.java.com/es/download/manual.jsp
-2. Una vez aquí, estarás en una pantalla así y deberás pinchar en el que señalo:
-
-<img width="1907" height="946" alt="jre java readme" src="https://github.com/user-attachments/assets/ebf1f622-aa39-4919-842e-9ca45fb0466e" />
+1. Abre tu navegador de internet (Chrome, Edge, etc.) y busca JRE JAVA o entra en este enlace: https://adoptium.net/es/temurin/releases?version=27&os=windows&arch=x64&package=jre
+2. Deberas descargarte el zip del jre ya que necesitaremos java 27 <img width="1052" height="866" alt="Captura de pantalla 2026-12-17 100133" src="https://github.com/user-attachments/assets/e16c000b-dcbb-4ce6-b5c8-9a8384bd2d4e" />
 
 3. Una vez descargado, ve a tu carpeta de **Descargas** y haz doble clic sobre el archivo.
 4. Sigue el asistente de instalación pulsando **Siguiente (Next)** en todas las pantallas hasta que aparezca **Instalar (Install)** y finalmente **Finalizar (Finish)**. No hace falta cambiar ninguna opción por defecto.
